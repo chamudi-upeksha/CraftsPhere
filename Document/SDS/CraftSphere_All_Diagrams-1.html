@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CraftSphere – System Diagrams</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=JetBrains+Mono:wght@400;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy:#1a3a5c; --blue:#2e5c8a; --mid:#4a8bbf; --light:#dce8f5;
+  --green:#2d6a4f; --gl:#d6ede3; --brown:#7b3f00; --bl:#f5e6d4;
+  --red:#c0392b; --rl:#fdf0f0; --purple:#7b52ab; --pl:#ead6f5;
+  --gold:#c49a1e; --paper:#f7f4ef; --ink:#0f1923;
+  --rule:#d4cfc4; --muted:#6b7a99; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Lato',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;}
+/* Header */
+.hdr{background:var(--navy);padding:20px 32px;display:flex;align-items:center;gap:14px;}
+.hdr h1{font-family:'Playfair Display',serif;color:#fff;font-size:24px;}
+.hdr span{font-family:'JetBrains Mono',monospace;color:var(--gold);font-size:11px;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--gold);padding:3px 10px;border-radius:20px;}
+/* Tabs */
+.tabs{display:flex;gap:0;background:var(--navy);padding:0 24px;border-top:1px solid rgba(255,255,255,0.1);overflow-x:auto;}
+.tab{padding:11px 18px;cursor:pointer;color:rgba(255,255,255,0.5);font-size:12px;font-weight:700;letter-spacing:0.5px;border-bottom:3px solid transparent;white-space:nowrap;transition:all .2s;}
+.tab.active{color:#fff;border-bottom:3px solid var(--gold);}
+.tab:hover:not(.active){color:rgba(255,255,255,0.8);}
+/* Content */
+.pane{display:none;padding:28px 32px;}
+.pane.active{display:block;}
+.pane-title{font-family:'Playfair Display',serif;font-size:19px;color:var(--navy);margin-bottom:6px;}
+.pane-sub{font-size:12px;color:var(--muted);margin-bottom:22px;}
+/* SVG container */
+.diagram{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:24px;overflow:auto;}
+
+/* ── SHARED SVG STYLES ── */
+svg{display:block;}
+.lbl{font-family:'Lato',sans-serif;font-size:12px;fill:#fff;}
+.lbl-dark{font-family:'Lato',sans-serif;font-size:12px;fill:var(--ink);}
+.lbl-sm{font-family:'Lato',sans-serif;font-size:10px;fill:var(--muted);}
+.lbl-b{font-family:'Lato',sans-serif;font-size:13px;font-weight:700;fill:var(--ink);}
+.lbl-head{font-family:'Playfair Display',serif;font-size:15px;fill:var(--navy);}
+.mono{font-family:'JetBrains Mono',monospace;font-size:11px;fill:var(--muted);}
+.edge{stroke:var(--muted);stroke-width:1.5;fill:none;}
+.edge-b{stroke:var(--blue);stroke-width:1.5;fill:none;}
+.edge-g{stroke:var(--green);stroke-width:1.5;fill:none;}
+.edge-d{stroke:var(--muted);stroke-width:1.2;fill:none;stroke-dasharray:5,3;}
+</style>
+</head>
+<body>
+<div class="hdr"><h1>CraftSphere</h1><span>System Diagrams</span></div>
+<div class="tabs">
+  <div class="tab active" onclick="show(0)">Use Case</div>
+  <div class="tab" onclick="show(1)">ER Diagram</div>
+  <div class="tab" onclick="show(2)">DFD</div>
+  <div class="tab" onclick="show(3)">Activity</div>
+  <div class="tab" onclick="show(4)">Sequence</div>
+  <div class="tab" onclick="show(5)">Architecture</div>
+  <div class="tab" onclick="show(6)">Gantt</div>
+  <div class="tab" onclick="show(7)">Wireframes</div>
+</div>
+
+<!-- ════════════════ 0. USE CASE ════════════════ -->
+<div class="pane active" id="p0">
+<div class="pane-title">Use Case Diagram</div>
+<div class="pane-sub">Actors and system interactions for CraftSphere</div>
+<div class="diagram">
+<svg viewBox="0 0 950 700" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3z" fill="#888"/></marker>
+  <marker id="arrb" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3z" fill="#2e5c8a"/></marker>
+  <marker id="arrg" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3z" fill="#2d6a4f"/></marker>
+</defs>
+<!-- System boundary -->
+<rect x="160" y="50" width="640" height="620" rx="12" fill="#f8fbff" stroke="#2e5c8a" stroke-width="2"/>
+<text x="480" y="73" text-anchor="middle" font-family="Playfair Display,serif" font-size="14" fill="#2e5c8a" font-weight="700">«CraftSphere System»</text>
+
+<!-- Use cases - shared -->
+<ellipse cx="480" cy="118" rx="90" ry="22" fill="#fff8e8" stroke="#c49a1e" stroke-width="1.8"/>
+<text x="480" y="122" text-anchor="middle" class="lbl-dark" font-size="11">Register / Login</text>
+
+<!-- Buyer UCs -->
+<ellipse cx="310" cy="195" rx="85" ry="22" fill="#dce8f5" stroke="#2e5c8a" stroke-width="1.8"/>
+<text x="310" y="199" text-anchor="middle" class="lbl-dark" font-size="11">Browse Products</text>
+<ellipse cx="310" cy="258" rx="85" ry="22" fill="#dce8f5" stroke="#2e5c8a" stroke-width="1.8"/>
+<text x="310" y="262" text-anchor="middle" class="lbl-dark" font-size="11">Search &amp; Filter</text>
+<ellipse cx="310" cy="321" rx="85" ry="22" fill="#dce8f5" stroke="#2e5c8a" stroke-width="1.8"/>
+<text x="310" y="325" text-anchor="middle" class="lbl-dark" font-size="11">Compare Products</text>
+<ellipse cx="310" cy="384" rx="85" ry="22" fill="#dce8f5" stroke="#2e5c8a" stroke-width="1.8"/>
+<text x="310" y="388" text-anchor="middle" class="lbl-dark" font-size="11">View Reviews</text>
+<ellipse cx="310" cy="447" rx="85" ry="22" fill="#dce8f5" stroke="#2e5c8a" stroke-width="1.8"/>
+<text x="310" y="451" text-anchor="middle" class="lbl-dark" font-size="11">Add to Cart</text>
+<ellipse cx="310" cy="510" rx="85" ry="22" fill="#dce8f5" stroke="#2e5c8a" stroke-width="1.8"/>
+<text x="310" y="514" text-anchor="middle" class="lbl-dark" font-size="11">Place Order (COD)</text>
+<ellipse cx="310" cy="573" rx="85" ry="22" fill="#dce8f5" stroke="#2e5c8a" stroke-width="1.8"/>
+<text x="310" y="577" text-anchor="middle" class="lbl-dark" font-size="11">Write Review</text>
+
+<!-- Seller UCs -->
+<ellipse cx="650" cy="195" rx="85" ry="22" fill="#d6ede3" stroke="#2d6a4f" stroke-width="1.8"/>
+<text x="650" y="199" text-anchor="middle" class="lbl-dark" font-size="11">Add Product</text>
+<ellipse cx="650" cy="258" rx="85" ry="22" fill="#d6ede3" stroke="#2d6a4f" stroke-width="1.8"/>
+<text x="650" y="262" text-anchor="middle" class="lbl-dark" font-size="11">Edit / Delete Product</text>
+<ellipse cx="650" cy="321" rx="85" ry="22" fill="#d6ede3" stroke="#2d6a4f" stroke-width="1.8"/>
+<text x="650" y="325" text-anchor="middle" class="lbl-dark" font-size="11">Manage Listings</text>
+<ellipse cx="650" cy="384" rx="85" ry="22" fill="#d6ede3" stroke="#2d6a4f" stroke-width="1.8"/>
+<text x="650" y="388" text-anchor="middle" class="lbl-dark" font-size="11">View Orders</text>
+<ellipse cx="650" cy="447" rx="85" ry="22" fill="#d6ede3" stroke="#2d6a4f" stroke-width="1.8"/>
+<text x="650" y="451" text-anchor="middle" class="lbl-dark" font-size="11">Update Order Status</text>
+
+<!-- Admin / Chatbot UCs -->
+<ellipse cx="480" cy="573" rx="85" ry="22" fill="#fdf0f0" stroke="#c0392b" stroke-width="1.8"/>
+<text x="480" y="577" text-anchor="middle" class="lbl-dark" font-size="11">Manage Users</text>
+<ellipse cx="480" cy="636" rx="85" ry="22" fill="#ead6f5" stroke="#7b52ab" stroke-width="1.8"/>
+<text x="480" y="640" text-anchor="middle" class="lbl-dark" font-size="11">Use Chatbot</text>
+
+<!-- ACTORS -->
+<!-- Buyer -->
+<circle cx="72" cy="50" r="14" fill="#2e5c8a"/>
+<line x1="72" y1="64" x2="72" y2="96" stroke="#2e5c8a" stroke-width="2"/>
+<line x1="52" y1="76" x2="92" y2="76" stroke="#2e5c8a" stroke-width="2"/>
+<line x1="72" y1="96" x2="58" y2="116" stroke="#2e5c8a" stroke-width="2"/>
+<line x1="72" y1="96" x2="86" y2="116" stroke="#2e5c8a" stroke-width="2"/>
+<text x="72" y="132" text-anchor="middle" font-family="Lato" font-size="12" font-weight="700" fill="#2e5c8a">Buyer</text>
+<!-- Seller -->
+<circle cx="878" cy="50" r="14" fill="#2d6a4f"/>
+<line x1="878" y1="64" x2="878" y2="96" stroke="#2d6a4f" stroke-width="2"/>
+<line x1="858" y1="76" x2="898" y2="76" stroke="#2d6a4f" stroke-width="2"/>
+<line x1="878" y1="96" x2="864" y2="116" stroke="#2d6a4f" stroke-width="2"/>
+<line x1="878" y1="96" x2="892" y2="116" stroke="#2d6a4f" stroke-width="2"/>
+<text x="878" y="132" text-anchor="middle" font-family="Lato" font-size="12" font-weight="700" fill="#2d6a4f">Seller</text>
+<!-- Admin -->
+<circle cx="878" cy="560" r="14" fill="#c0392b"/>
+<line x1="878" y1="574" x2="878" y2="606" stroke="#c0392b" stroke-width="2"/>
+<line x1="858" y1="586" x2="898" y2="586" stroke="#c0392b" stroke-width="2"/>
+<line x1="878" y1="606" x2="864" y2="626" stroke="#c0392b" stroke-width="2"/>
+<line x1="878" y1="606" x2="892" y2="626" stroke="#c0392b" stroke-width="2"/>
+<text x="878" y="642" text-anchor="middle" font-family="Lato" font-size="12" font-weight="700" fill="#c0392b">Admin</text>
+<!-- Chatbot -->
+<rect x="56" y="618" width="32" height="28" rx="4" fill="#7b52ab"/>
+<text x="72" y="636" text-anchor="middle" font-family="Lato" font-size="10" fill="#fff">BOT</text>
+<text x="72" y="660" text-anchor="middle" font-family="Lato" font-size="12" font-weight="700" fill="#7b52ab">Chatbot</text>
+
+<!-- Lines buyer → UCs -->
+<line x1="86" y1="90" x2="225" y2="118" stroke="#2e5c8a" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="86" y1="90" x2="225" y2="195" stroke="#2e5c8a" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="86" y1="90" x2="225" y2="258" stroke="#2e5c8a" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="86" y1="90" x2="225" y2="321" stroke="#2e5c8a" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="86" y1="90" x2="225" y2="384" stroke="#2e5c8a" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="86" y1="90" x2="225" y2="447" stroke="#2e5c8a" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="86" y1="90" x2="225" y2="510" stroke="#2e5c8a" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="86" y1="90" x2="225" y2="573" stroke="#2e5c8a" stroke-width="1.2" stroke-dasharray="4,3"/>
+<!-- Lines seller → UCs -->
+<line x1="864" y1="90" x2="735" y2="118" stroke="#2d6a4f" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="864" y1="90" x2="735" y2="195" stroke="#2d6a4f" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="864" y1="90" x2="735" y2="258" stroke="#2d6a4f" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="864" y1="90" x2="735" y2="321" stroke="#2d6a4f" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="864" y1="90" x2="735" y2="384" stroke="#2d6a4f" stroke-width="1.2" stroke-dasharray="4,3"/>
+<line x1="864" y1="90" x2="735" y2="447" stroke="#2d6a4f" stroke-width="1.2" stroke-dasharray="4,3"/>
+<!-- Admin -->
+<line x1="864" y1="590" x2="565" y2="573" stroke="#c0392b" stroke-width="1.2" stroke-dasharray="4,3"/>
+<!-- Chatbot -->
+<line x1="88" y1="636" x2="395" y2="636" stroke="#7b52ab" stroke-width="1.2" stroke-dasharray="4,3"/>
+</svg>
+</div>
+</div>
+
+<!-- ════════════════ 1. ER DIAGRAM ════════════════ -->
+<div class="pane" id="p1">
+<div class="pane-title">Entity Relationship Diagram</div>
+<div class="pane-sub">Database entities, attributes, and relationships</div>
+<div class="diagram">
+<svg viewBox="0 0 1000 760" width="100%" xmlns="http://www.w3.org/2000/svg">
+<!-- USER -->
+<rect x="20" y="20" width="170" height="185" rx="8" fill="#fff" stroke="#1a3a5c" stroke-width="2"/>
+<rect x="20" y="20" width="170" height="32" rx="8" fill="#1a3a5c"/>
+<rect x="20" y="40" width="170" height="12" fill="#1a3a5c"/>
+<text x="105" y="41" text-anchor="middle" class="lbl" font-weight="700" font-size="12">USER</text>
+<text x="30" y="70" class="mono" fill="#c49a1e" font-weight="700">PK user_id INT</text>
+<text x="30" y="90" class="mono">name VARCHAR(100)</text>
+<text x="30" y="108" class="mono">email VARCHAR(150)</text>
+<text x="156" y="108" class="mono" font-size="9" fill="#2d6a4f">UQ</text>
+<text x="30" y="126" class="mono">password VARCHAR(255)</text>
+<text x="30" y="144" class="mono">role ENUM</text>
+<text x="30" y="162" class="mono">phone VARCHAR(20)</text>
+<text x="30" y="180" class="mono">address TEXT</text>
+<!-- PRODUCT -->
+<rect x="320" y="20" width="185" height="215" rx="8" fill="#fff" stroke="#2e5c8a" stroke-width="2"/>
+<rect x="320" y="20" width="185" height="32" rx="8" fill="#2e5c8a"/>
+<rect x="320" y="40" width="185" height="12" fill="#2e5c8a"/>
+<text x="412" y="41" text-anchor="middle" class="lbl" font-weight="700" font-size="12">PRODUCT</text>
+<text x="330" y="70" class="mono" fill="#c49a1e" font-weight="700">PK product_id INT</text>
+<text x="330" y="88" class="mono" fill="#2e5c8a">FK seller_id → USER</text>
+<text x="330" y="106" class="mono" fill="#2e5c8a">FK category_id → CAT</text>
+<text x="330" y="124" class="mono">name VARCHAR(200)</text>
+<text x="330" y="142" class="mono">description TEXT</text>
+<text x="330" y="160" class="mono">price DECIMAL(10,2)</text>
+<text x="330" y="178" class="mono">stock_qty INT</text>
+<text x="330" y="196" class="mono">image_url VARCHAR(255)</text>
+<text x="330" y="214" class="mono">status ENUM</text>
+<!-- CATEGORY -->
+<rect x="640" y="20" width="165" height="115" rx="8" fill="#fff" stroke="#5b6abf" stroke-width="2"/>
+<rect x="640" y="20" width="165" height="32" rx="8" fill="#5b6abf"/>
+<rect x="640" y="40" width="165" height="12" fill="#5b6abf"/>
+<text x="722" y="41" text-anchor="middle" class="lbl" font-weight="700" font-size="12">CATEGORY</text>
+<text x="650" y="70" class="mono" fill="#c49a1e" font-weight="700">PK category_id INT</text>
+<text x="650" y="88" class="mono">name VARCHAR(100)</text>
+<text x="650" y="106" class="mono">description TEXT</text>
+<!-- CART -->
+<rect x="20" y="390" width="165" height="100" rx="8" fill="#fff" stroke="#c49a1e" stroke-width="2"/>
+<rect x="20" y="390" width="165" height="32" rx="8" fill="#c49a1e"/>
+<rect x="20" y="410" width="165" height="12" fill="#c49a1e"/>
+<text x="102" y="411" text-anchor="middle" class="lbl" font-weight="700" font-size="12">CART</text>
+<text x="30" y="440" class="mono" fill="#c49a1e" font-weight="700">PK cart_id INT</text>
+<text x="30" y="458" class="mono" fill="#2e5c8a">FK buyer_id → USER</text>
+<text x="30" y="476" class="mono">created_at DATETIME</text>
+<!-- CART_ITEM -->
+<rect x="230" y="390" width="185" height="118" rx="8" fill="#fff" stroke="#c87a10" stroke-width="2"/>
+<rect x="230" y="390" width="185" height="32" rx="8" fill="#c87a10"/>
+<rect x="230" y="410" width="185" height="12" fill="#c87a10"/>
+<text x="322" y="411" text-anchor="middle" class="lbl" font-weight="700" font-size="12">CART_ITEM</text>
+<text x="240" y="440" class="mono" fill="#c49a1e" font-weight="700">PK cart_item_id INT</text>
+<text x="240" y="458" class="mono" fill="#2e5c8a">FK cart_id → CART</text>
+<text x="240" y="476" class="mono" fill="#2e5c8a">FK product_id → PRODUCT</text>
+<text x="240" y="494" class="mono">quantity INT</text>
+<!-- ORDER -->
+<rect x="460" y="390" width="185" height="190" rx="8" fill="#fff" stroke="#2d6a4f" stroke-width="2"/>
+<rect x="460" y="390" width="185" height="32" rx="8" fill="#2d6a4f"/>
+<rect x="460" y="410" width="185" height="12" fill="#2d6a4f"/>
+<text x="552" y="411" text-anchor="middle" class="lbl" font-weight="700" font-size="12">ORDER</text>
+<text x="470" y="440" class="mono" fill="#c49a1e" font-weight="700">PK order_id INT</text>
+<text x="470" y="458" class="mono" fill="#2e5c8a">FK buyer_id → USER</text>
+<text x="470" y="476" class="mono">total DECIMAL(10,2)</text>
+<text x="470" y="494" class="mono">payment ENUM(COD)</text>
+<text x="470" y="512" class="mono">status ENUM</text>
+<text x="470" y="530" class="mono">address TEXT</text>
+<text x="470" y="548" class="mono">created_at DATETIME</text>
+<!-- ORDER_ITEM -->
+<rect x="680" y="390" width="185" height="136" rx="8" fill="#fff" stroke="#27614a" stroke-width="2"/>
+<rect x="680" y="390" width="185" height="32" rx="8" fill="#27614a"/>
+<rect x="680" y="410" width="185" height="12" fill="#27614a"/>
+<text x="772" y="411" text-anchor="middle" class="lbl" font-weight="700" font-size="12">ORDER_ITEM</text>
+<text x="690" y="440" class="mono" fill="#c49a1e" font-weight="700">PK order_item_id INT</text>
+<text x="690" y="458" class="mono" fill="#2e5c8a">FK order_id → ORDER</text>
+<text x="690" y="476" class="mono" fill="#2e5c8a">FK product_id → PRODUCT</text>
+<text x="690" y="494" class="mono">quantity INT</text>
+<text x="690" y="512" class="mono">unit_price DECIMAL</text>
+<!-- REVIEW -->
+<rect x="230" y="600" width="185" height="136" rx="8" fill="#fff" stroke="#c0392b" stroke-width="2"/>
+<rect x="230" y="600" width="185" height="32" rx="8" fill="#c0392b"/>
+<rect x="230" y="620" width="185" height="12" fill="#c0392b"/>
+<text x="322" y="621" text-anchor="middle" class="lbl" font-weight="700" font-size="12">REVIEW</text>
+<text x="240" y="650" class="mono" fill="#c49a1e" font-weight="700">PK review_id INT</text>
+<text x="240" y="668" class="mono" fill="#2e5c8a">FK product_id → PRODUCT</text>
+<text x="240" y="686" class="mono" fill="#2e5c8a">FK buyer_id → USER</text>
+<text x="240" y="704" class="mono">rating TINYINT(1-5)</text>
+<!-- CHATBOT_LOG -->
+<rect x="460" y="620" width="185" height="118" rx="8" fill="#fff" stroke="#7b52ab" stroke-width="2"/>
+<rect x="460" y="620" width="185" height="32" rx="8" fill="#7b52ab"/>
+<rect x="460" y="640" width="185" height="12" fill="#7b52ab"/>
+<text x="552" y="641" text-anchor="middle" class="lbl" font-weight="700" font-size="12">CHATBOT_LOG</text>
+<text x="470" y="670" class="mono" fill="#c49a1e" font-weight="700">PK log_id INT</text>
+<text x="470" y="688" class="mono" fill="#2e5c8a">FK user_id → USER</text>
+<text x="470" y="706" class="mono">message / response TEXT</text>
+
+<!-- Relationship lines -->
+<defs><marker id="a2" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0L0,6L7,3z" fill="#888"/></marker></defs>
+<!-- USER → PRODUCT -->
+<path d="M190,112 L320,112" stroke="#888" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+<text x="235" y="106" class="lbl-sm">1</text><text x="305" y="106" class="lbl-sm">M</text>
+<!-- PRODUCT → CATEGORY -->
+<path d="M505,60 L640,60" stroke="#888" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+<text x="520" y="54" class="lbl-sm">M</text><text x="625" y="54" class="lbl-sm">1</text>
+<!-- USER → CART -->
+<path d="M105,205 L105,390" stroke="#888" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+<text x="110" y="300" class="lbl-sm">1:1</text>
+<!-- CART → CART_ITEM -->
+<path d="M185,440 L230,440" stroke="#888" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+<text x="195" y="434" class="lbl-sm">1</text><text x="218" y="434" class="lbl-sm">M</text>
+<!-- USER → ORDER -->
+<path d="M190,160 C270,160 380,370 460,440" stroke="#888" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+<text x="310" y="300" class="lbl-sm">1:M</text>
+<!-- ORDER → ORDER_ITEM -->
+<path d="M645,455 L680,455" stroke="#888" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+<text x="650" y="449" class="lbl-sm">1</text><text x="669" y="449" class="lbl-sm">M</text>
+<!-- PRODUCT → REVIEW -->
+<path d="M412,235 L322,600" stroke="#888" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#a2)"/>
+<text x="360" y="420" class="lbl-sm">M:1</text>
+<!-- PRODUCT → ORDER_ITEM -->
+<path d="M505,235 L772,390" stroke="#888" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#a2)"/>
+<!-- USER → CHATBOT_LOG -->
+<path d="M190,140 C700,140 700,560 552,620" stroke="#888" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#a2)"/>
+</svg>
+</div></div>
+
+<!-- ════════════════ 2. DFD ════════════════ -->
+<div class="pane" id="p2">
+<div class="pane-title">Data Flow Diagram (Level 1)</div>
+<div class="pane-sub">How data moves through the CraftSphere system</div>
+<div class="diagram">
+<svg viewBox="0 0 1000 620" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="ad" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0L0,6L8,3z" fill="#1a3a5c"/></marker></defs>
+<!-- External entities (rectangles) -->
+<rect x="20" y="260" width="110" height="50" rx="6" fill="#dce8f5" stroke="#1a3a5c" stroke-width="2"/>
+<text x="75" y="281" text-anchor="middle" class="lbl-dark" font-weight="700">Buyer</text>
+<text x="75" y="298" text-anchor="middle" class="lbl-sm">(External)</text>
+<rect x="870" y="260" width="110" height="50" rx="6" fill="#d6ede3" stroke="#2d6a4f" stroke-width="2"/>
+<text x="925" y="281" text-anchor="middle" class="lbl-dark" font-weight="700">Seller</text>
+<text x="925" y="298" text-anchor="middle" class="lbl-sm">(External)</text>
+<rect x="445" y="20" width="110" height="50" rx="6" fill="#fdf0f0" stroke="#c0392b" stroke-width="2"/>
+<text x="500" y="41" text-anchor="middle" class="lbl-dark" font-weight="700">Admin</text>
+<text x="500" y="58" text-anchor="middle" class="lbl-sm">(External)</text>
+
+<!-- Processes (circles) -->
+<circle cx="260" cy="285" r="52" fill="#fff" stroke="#2e5c8a" stroke-width="2"/>
+<text x="260" y="280" text-anchor="middle" class="lbl-dark" font-size="10" font-weight="700">P1</text>
+<text x="260" y="294" text-anchor="middle" class="lbl-dark" font-size="10">User Auth</text>
+<circle cx="500" cy="200" r="52" fill="#fff" stroke="#2e5c8a" stroke-width="2"/>
+<text x="500" y="195" text-anchor="middle" class="lbl-dark" font-size="10" font-weight="700">P2</text>
+<text x="500" y="209" text-anchor="middle" class="lbl-dark" font-size="10">Product Mgmt</text>
+<circle cx="740" cy="285" r="52" fill="#fff" stroke="#2e5c8a" stroke-width="2"/>
+<text x="740" y="280" text-anchor="middle" class="lbl-dark" font-size="10" font-weight="700">P3</text>
+<text x="740" y="294" text-anchor="middle" class="lbl-dark" font-size="10">Order Process</text>
+<circle cx="260" cy="480" r="52" fill="#fff" stroke="#2e5c8a" stroke-width="2"/>
+<text x="260" y="475" text-anchor="middle" class="lbl-dark" font-size="10" font-weight="700">P4</text>
+<text x="260" y="489" text-anchor="middle" class="lbl-dark" font-size="10">Reviews</text>
+<circle cx="500" cy="480" r="52" fill="#fff" stroke="#2e5c8a" stroke-width="2"/>
+<text x="500" y="475" text-anchor="middle" class="lbl-dark" font-size="10" font-weight="700">P5</text>
+<text x="500" y="489" text-anchor="middle" class="lbl-dark" font-size="10">Chatbot</text>
+<circle cx="740" cy="480" r="52" fill="#fff" stroke="#2e5c8a" stroke-width="2"/>
+<text x="740" y="475" text-anchor="middle" class="lbl-dark" font-size="10" font-weight="700">P6</text>
+<text x="740" y="489" text-anchor="middle" class="lbl-dark" font-size="10">Admin Panel</text>
+
+<!-- Data stores (open rectangles) -->
+<rect x="360" y="330" width="160" height="32" fill="#f0f4f8" stroke="#888" stroke-width="1.5"/>
+<line x1="360" y1="330" x2="360" y2="362" stroke="#888" stroke-width="1.5"/>
+<text x="440" y="351" text-anchor="middle" class="mono">D1: Users DB</text>
+<rect x="360" y="390" width="160" height="32" fill="#f0f4f8" stroke="#888" stroke-width="1.5"/>
+<line x1="360" y1="390" x2="360" y2="422" stroke="#888" stroke-width="1.5"/>
+<text x="440" y="411" text-anchor="middle" class="mono">D2: Products DB</text>
+<rect x="360" y="450" width="160" height="32" fill="#f0f4f8" stroke="#888" stroke-width="1.5"/>
+<line x1="360" y1="450" x2="360" y2="482" stroke="#888" stroke-width="1.5"/>
+<text x="440" y="471" text-anchor="middle" class="mono">D3: Orders DB</text>
+<rect x="360" y="510" width="160" height="32" fill="#f0f4f8" stroke="#888" stroke-width="1.5"/>
+<line x1="360" y1="510" x2="360" y2="542" stroke="#888" stroke-width="1.5"/>
+<text x="440" y="531" text-anchor="middle" class="mono">D4: Reviews DB</text>
+
+<!-- Flow lines -->
+<path d="M130,285 L208,285" stroke="#1a3a5c" stroke-width="1.5" fill="none" marker-end="url(#ad)"/>
+<text x="160" y="278" class="lbl-sm">Login data</text>
+<path d="M312,270 L448,230" stroke="#1a3a5c" stroke-width="1.5" fill="none" marker-end="url(#ad)"/>
+<text x="360" y="245" class="lbl-sm">Auth token</text>
+<path d="M870,280 L792,280" stroke="#1a3a5c" stroke-width="1.5" fill="none" marker-end="url(#ad)"/>
+<text x="810" y="272" class="lbl-sm">Product data</text>
+<path d="M552,220 L688,270" stroke="#1a3a5c" stroke-width="1.5" fill="none" marker-end="url(#ad)"/>
+<text x="620" y="237" class="lbl-sm">Browse/Order</text>
+<path d="M312,300 L448,310" stroke="#1a3a5c" stroke-width="1.5" fill="none" marker-end="url(#ad)"/>
+<text x="360" y="298" class="lbl-sm">Cart/Order</text>
+<path d="M500,70 L500,148" stroke="#1a3a5c" stroke-width="1.5" fill="none" marker-end="url(#ad)"/>
+<text x="505" y="115" class="lbl-sm">Admin cmd</text>
+<path d="M500,252 L500,330" stroke="#1a3a5c" stroke-width="1.5" fill="none" marker-end="url(#ad)"/>
+<path d="M500,362 L500,390" stroke="#1a3a5c" stroke-width="1.5" fill="none" marker-end="url(#ad)"/>
+<path d="M440,422 L290,465" stroke="#1a3a5c" stroke-width="1.5" fill="none" marker-end="url(#ad)"/>
+<path d="M440,466 L552,466" stroke="#1a3a5c" stroke-width="1.5" fill="none" marker-end="url(#ad)"/>
+<path d="M440,422 L688,465" stroke="#1a3a5c" stroke-width="1.5" fill="none" marker-end="url(#ad)"/>
+<path d="M740,338 L740,428" stroke="#1a3a5c" stroke-width="1.5" fill="none" marker-end="url(#ad)"/>
+<text x="744" y="390" class="lbl-sm">Order confirm</text>
+<path d="M260,362 L440,510" stroke="#1a3a5c" stroke-width="1.5" fill="none" marker-end="url(#ad)"/>
+<text x="290" y="460" class="lbl-sm">Review data</text>
+<path d="M500,532 L500,545" stroke="#1a3a5c" stroke-width="1.5" fill="none"/>
+</svg>
+</div></div>
+
+<!-- ════════════════ 3. ACTIVITY ════════════════ -->
+<div class="pane" id="p3">
+<div class="pane-title">Activity Diagram — Place Order Flow</div>
+<div class="pane-sub">Buyer order placement workflow from browse to confirmation</div>
+<div class="diagram">
+<svg viewBox="0 0 700 820" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<marker id="aa" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0L0,6L8,3z" fill="#1a3a5c"/></marker>
+</defs>
+<!-- Start -->
+<circle cx="350" cy="35" r="16" fill="#1a3a5c"/>
+<!-- Activities -->
+<rect x="245" y="70" width="210" height="38" rx="19" fill="#dce8f5" stroke="#2e5c8a" stroke-width="1.8"/>
+<text x="350" y="93" text-anchor="middle" class="lbl-dark" font-size="12">Browse Products</text>
+<rect x="245" y="135" width="210" height="38" rx="19" fill="#dce8f5" stroke="#2e5c8a" stroke-width="1.8"/>
+<text x="350" y="158" text-anchor="middle" class="lbl-dark" font-size="12">View Product Detail</text>
+<!-- Decision: logged in? -->
+<polygon points="350,200 430,235 350,270 270,235" fill="#fff8e8" stroke="#c49a1e" stroke-width="2"/>
+<text x="350" y="232" text-anchor="middle" class="lbl-dark" font-size="11">Logged in?</text>
+<!-- Login activity -->
+<rect x="490" y="215" width="170" height="38" rx="19" fill="#fdf0f0" stroke="#c0392b" stroke-width="1.8"/>
+<text x="575" y="238" text-anchor="middle" class="lbl-dark" font-size="12">Login / Register</text>
+<!-- Add to Cart -->
+<rect x="245" y="290" width="210" height="38" rx="19" fill="#dce8f5" stroke="#2e5c8a" stroke-width="1.8"/>
+<text x="350" y="313" text-anchor="middle" class="lbl-dark" font-size="12">Add to Cart</text>
+<!-- Decision: continue shopping? -->
+<polygon points="350,355 430,390 350,425 270,390" fill="#fff8e8" stroke="#c49a1e" stroke-width="2"/>
+<text x="350" y="387" text-anchor="middle" class="lbl-dark" font-size="11">More shopping?</text>
+<!-- Proceed checkout -->
+<rect x="245" y="445" width="210" height="38" rx="19" fill="#dce8f5" stroke="#2e5c8a" stroke-width="1.8"/>
+<text x="350" y="468" text-anchor="middle" class="lbl-dark" font-size="12">Proceed to Checkout</text>
+<!-- Enter address -->
+<rect x="245" y="505" width="210" height="38" rx="19" fill="#dce8f5" stroke="#2e5c8a" stroke-width="1.8"/>
+<text x="350" y="528" text-anchor="middle" class="lbl-dark" font-size="12">Enter Delivery Address</text>
+<!-- Decision: confirm? -->
+<polygon points="350,565 430,600 350,635 270,600" fill="#fff8e8" stroke="#c49a1e" stroke-width="2"/>
+<text x="350" y="597" text-anchor="middle" class="lbl-dark" font-size="11">Confirm Order?</text>
+<!-- Place order -->
+<rect x="245" y="655" width="210" height="38" rx="19" fill="#d6ede3" stroke="#2d6a4f" stroke-width="1.8"/>
+<text x="350" y="678" text-anchor="middle" class="lbl-dark" font-size="12">Place Order (COD)</text>
+<!-- Confirmation -->
+<rect x="245" y="715" width="210" height="38" rx="19" fill="#d6ede3" stroke="#2d6a4f" stroke-width="1.8"/>
+<text x="350" y="738" text-anchor="middle" class="lbl-dark" font-size="12">Order Confirmation</text>
+<!-- End -->
+<circle cx="350" cy="785" r="14" fill="none" stroke="#1a3a5c" stroke-width="3"/>
+<circle cx="350" cy="785" r="8" fill="#1a3a5c"/>
+
+<!-- Arrows -->
+<line x1="350" y1="51" x2="350" y2="70" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#aa)"/>
+<line x1="350" y1="108" x2="350" y2="135" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#aa)"/>
+<line x1="350" y1="173" x2="350" y2="200" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#aa)"/>
+<!-- No branch -->
+<path d="M430,235 L490,235" stroke="#c0392b" stroke-width="1.5" fill="none" marker-end="url(#aa)"/>
+<text x="448" y="228" class="lbl-sm" fill="#c0392b">No</text>
+<!-- Login back to decision -->
+<path d="M575,253 L575,295 L350,295" stroke="#c0392b" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#aa)"/>
+<!-- Yes branch -->
+<line x1="350" y1="270" x2="350" y2="290" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#aa)"/>
+<text x="355" y="284" class="lbl-sm" fill="#2d6a4f">Yes</text>
+<line x1="350" y1="328" x2="350" y2="355" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#aa)"/>
+<!-- More shopping loop -->
+<path d="M270,390 L160,390 L160,154 L245,154" stroke="#888" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#aa)"/>
+<text x="115" y="275" class="lbl-sm">Yes</text>
+<line x1="350" y1="425" x2="350" y2="445" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#aa)"/>
+<text x="355" y="440" class="lbl-sm" fill="#2d6a4f">No</text>
+<line x1="350" y1="483" x2="350" y2="505" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#aa)"/>
+<line x1="350" y1="543" x2="350" y2="565" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#aa)"/>
+<!-- Cancel branch -->
+<path d="M270,600 L160,600 L160,510 L245,510" stroke="#c0392b" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#aa)"/>
+<text x="115" y="560" class="lbl-sm" fill="#c0392b">No</text>
+<line x1="350" y1="635" x2="350" y2="655" stroke="#2d6a4f" stroke-width="1.5" marker-end="url(#aa)"/>
+<text x="355" y="650" class="lbl-sm" fill="#2d6a4f">Yes</text>
+<line x1="350" y1="693" x2="350" y2="715" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#aa)"/>
+<line x1="350" y1="753" x2="350" y2="771" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#aa)"/>
+</svg>
+</div></div>
+
+<!-- ════════════════ 4. SEQUENCE ════════════════ -->
+<div class="pane" id="p4">
+<div class="pane-title">Sequence Diagram — Place Order</div>
+<div class="pane-sub">Interaction between Buyer, React Frontend, Laravel API, and MySQL</div>
+<div class="diagram">
+<svg viewBox="0 0 900 700" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="as" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0L0,6L8,3z" fill="#1a3a5c"/></marker>
+<marker id="asr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0L0,6L8,3z" fill="#888"/></marker></defs>
+<!-- Lifelines -->
+<rect x="30" y="10" width="110" height="36" rx="6" fill="#dce8f5" stroke="#2e5c8a" stroke-width="2"/>
+<text x="85" y="32" text-anchor="middle" class="lbl-dark" font-weight="700" font-size="12">Buyer</text>
+<line x1="85" y1="46" x2="85" y2="690" stroke="#2e5c8a" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+<rect x="235" y="10" width="140" height="36" rx="6" fill="#dce8f5" stroke="#2e5c8a" stroke-width="2"/>
+<text x="305" y="32" text-anchor="middle" class="lbl-dark" font-weight="700" font-size="12">React Frontend</text>
+<line x1="305" y1="46" x2="305" y2="690" stroke="#2e5c8a" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+<rect x="465" y="10" width="140" height="36" rx="6" fill="#d6ede3" stroke="#2d6a4f" stroke-width="2"/>
+<text x="535" y="32" text-anchor="middle" class="lbl-dark" font-weight="700" font-size="12">Laravel API</text>
+<line x1="535" y1="46" x2="535" y2="690" stroke="#2d6a4f" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+<rect x="700" y="10" width="130" height="36" rx="6" fill="#fff8e8" stroke="#c49a1e" stroke-width="2"/>
+<text x="765" y="32" text-anchor="middle" class="lbl-dark" font-weight="700" font-size="12">MySQL</text>
+<line x1="765" y1="46" x2="765" y2="690" stroke="#c49a1e" stroke-width="1.5" stroke-dasharray="6,4"/>
+
+<!-- Messages -->
+<!-- 1 -->
+<line x1="85" y1="90" x2="295" y2="90" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#as)"/>
+<text x="185" y="84" text-anchor="middle" class="lbl-sm">1: Click Add to Cart</text>
+<!-- 2 -->
+<line x1="305" y1="115" x2="525" y2="115" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#as)"/>
+<text x="415" y="109" text-anchor="middle" class="lbl-sm">2: POST /cart {product_id, qty}</text>
+<!-- 3 -->
+<line x1="535" y1="140" x2="755" y2="140" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#as)"/>
+<text x="645" y="134" text-anchor="middle" class="lbl-sm">3: INSERT cart_item</text>
+<!-- 4 return -->
+<line x1="755" y1="165" x2="545" y2="165" stroke="#888" stroke-width="1.2" marker-end="url(#asr)" stroke-dasharray="5,3"/>
+<text x="645" y="159" text-anchor="middle" class="lbl-sm">4: OK</text>
+<!-- 5 return -->
+<line x1="525" y1="190" x2="315" y2="190" stroke="#888" stroke-width="1.2" marker-end="url(#asr)" stroke-dasharray="5,3"/>
+<text x="415" y="184" text-anchor="middle" class="lbl-sm">5: {cart_id, items[]}</text>
+<!-- 6 -->
+<line x1="85" y1="225" x2="295" y2="225" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#as)"/>
+<text x="185" y="219" text-anchor="middle" class="lbl-sm">6: Click Checkout</text>
+<!-- 7 -->
+<line x1="305" y1="255" x2="525" y2="255" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#as)"/>
+<text x="415" y="249" text-anchor="middle" class="lbl-sm">7: GET /cart (validate)</text>
+<!-- 8 -->
+<line x1="535" y1="280" x2="755" y2="280" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#as)"/>
+<text x="645" y="274" text-anchor="middle" class="lbl-sm">8: SELECT cart items</text>
+<!-- 9 return -->
+<line x1="755" y1="305" x2="545" y2="305" stroke="#888" stroke-width="1.2" marker-end="url(#asr)" stroke-dasharray="5,3"/>
+<text x="645" y="299" text-anchor="middle" class="lbl-sm">9: cart data</text>
+<!-- 10 return to frontend -->
+<line x1="525" y1="330" x2="315" y2="330" stroke="#888" stroke-width="1.2" marker-end="url(#asr)" stroke-dasharray="5,3"/>
+<text x="415" y="324" text-anchor="middle" class="lbl-sm">10: Show checkout form</text>
+<!-- 11 buyer enters address -->
+<line x1="85" y1="365" x2="295" y2="365" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#as)"/>
+<text x="185" y="359" text-anchor="middle" class="lbl-sm">11: Submit address + confirm</text>
+<!-- 12 -->
+<line x1="305" y1="395" x2="525" y2="395" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#as)"/>
+<text x="415" y="389" text-anchor="middle" class="lbl-sm">12: POST /orders {address, COD}</text>
+<!-- 13 validate -->
+<rect x="520" y="415" width="30" height="120" rx="0" fill="#d6ede3" stroke="#2d6a4f" stroke-width="1"/>
+<text x="535" y="445" text-anchor="middle" class="lbl-sm" fill="#2d6a4f">validate</text>
+<!-- 14 insert order -->
+<line x1="535" y1="430" x2="755" y2="430" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#as)"/>
+<text x="645" y="424" text-anchor="middle" class="lbl-sm">13: INSERT order + order_items</text>
+<!-- 15 -->
+<line x1="535" y1="460" x2="755" y2="460" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#as)"/>
+<text x="645" y="454" text-anchor="middle" class="lbl-sm">14: UPDATE stock_qty</text>
+<!-- 16 return -->
+<line x1="755" y1="490" x2="545" y2="490" stroke="#888" stroke-width="1.2" marker-end="url(#asr)" stroke-dasharray="5,3"/>
+<text x="645" y="484" text-anchor="middle" class="lbl-sm">15: order_id, status: pending</text>
+<!-- 17 return to frontend -->
+<line x1="525" y1="520" x2="315" y2="520" stroke="#888" stroke-width="1.2" marker-end="url(#asr)" stroke-dasharray="5,3"/>
+<text x="415" y="514" text-anchor="middle" class="lbl-sm">16: {order_id, confirmation}</text>
+<!-- 18 show confirmation -->
+<line x1="305" y1="550" x2="95" y2="550" stroke="#888" stroke-width="1.2" marker-end="url(#asr)" stroke-dasharray="5,3"/>
+<text x="185" y="544" text-anchor="middle" class="lbl-sm">17: Show order confirmation</text>
+</svg>
+</div></div>
+
+<!-- ════════════════ 5. ARCHITECTURE ════════════════ -->
+<div class="pane" id="p5">
+<div class="pane-title">System Architecture Diagram</div>
+<div class="pane-sub">React frontend + Laravel REST API + MySQL backend</div>
+<div class="diagram">
+<svg viewBox="0 0 1000 560" width="100%" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="arch" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0L0,6L8,3z" fill="#1a3a5c"/></marker></defs>
+<!-- User layer -->
+<text x="500" y="28" text-anchor="middle" font-family="Playfair Display,serif" font-size="15" fill="#1a3a5c" font-weight="700">CraftSphere — System Architecture</text>
+
+<rect x="60" y="55" width="110" height="55" rx="8" fill="#dce8f5" stroke="#1a3a5c" stroke-width="2"/>
+<text x="115" y="78" text-anchor="middle" class="lbl-dark" font-weight="700">Buyer</text>
+<text x="115" y="95" text-anchor="middle" class="lbl-sm">Web Browser</text>
+
+<rect x="210" y="55" width="110" height="55" rx="8" fill="#d6ede3" stroke="#2d6a4f" stroke-width="2"/>
+<text x="265" y="78" text-anchor="middle" class="lbl-dark" font-weight="700">Seller</text>
+<text x="265" y="95" text-anchor="middle" class="lbl-sm">Web Browser</text>
+
+<rect x="360" y="55" width="110" height="55" rx="8" fill="#fdf0f0" stroke="#c0392b" stroke-width="2"/>
+<text x="415" y="78" text-anchor="middle" class="lbl-dark" font-weight="700">Admin</text>
+<text x="415" y="95" text-anchor="middle" class="lbl-sm">Web Browser</text>
+
+<!-- Frontend box -->
+<rect x="55" y="175" width="510" height="80" rx="10" fill="#dce8f5" stroke="#1a3a5c" stroke-width="2"/>
+<text x="310" y="198" text-anchor="middle" font-family="Playfair Display,serif" font-size="13" fill="#1a3a5c" font-weight="700">React.js Frontend (SPA)</text>
+<text x="310" y="218" text-anchor="middle" class="lbl-sm">Auth | Products | Cart | Orders | Compare | Reviews | Chatbot | Admin</text>
+<text x="310" y="244" text-anchor="middle" class="mono">React Router | Axios | Context API | Tailwind CSS</text>
+
+<!-- Backend box -->
+<rect x="55" y="320" width="380" height="90" rx="10" fill="#d6ede3" stroke="#2d6a4f" stroke-width="2"/>
+<text x="245" y="343" text-anchor="middle" font-family="Playfair Display,serif" font-size="13" fill="#2d6a4f" font-weight="700">Laravel REST API (Backend)</text>
+<text x="245" y="363" text-anchor="middle" class="lbl-sm">Routes | Controllers | Middleware | Eloquent ORM</text>
+<text x="245" y="383" text-anchor="middle" class="mono">Auth (Sanctum) | JWT | Validation | CSRF</text>
+
+<!-- External services -->
+<rect x="470" y="320" width="140" height="90" rx="10" fill="#f5e6d4" stroke="#7b3f00" stroke-width="2"/>
+<text x="540" y="353" text-anchor="middle" class="lbl-dark" font-weight="700" font-size="12">Dialogflow</text>
+<text x="540" y="371" text-anchor="middle" class="lbl-sm">Chatbot NLP</text>
+<text x="540" y="391" text-anchor="middle" class="lbl-sm">(Optional)</text>
+
+<rect x="635" y="320" width="130" height="90" rx="10" fill="#ead6f5" stroke="#7b52ab" stroke-width="2"/>
+<text x="700" y="353" text-anchor="middle" class="lbl-dark" font-weight="700" font-size="12">SMTP Mail</text>
+<text x="700" y="371" text-anchor="middle" class="lbl-sm">Email Service</text>
+<text x="700" y="391" text-anchor="middle" class="lbl-sm">Laravel Mail</text>
+
+<!-- Database -->
+<rect x="55" y="475" width="240" height="70" rx="10" fill="#fff8e8" stroke="#c49a1e" stroke-width="2"/>
+<text x="175" y="498" text-anchor="middle" font-family="Playfair Display,serif" font-size="13" fill="#7b3f00" font-weight="700">MySQL Database</text>
+<text x="175" y="518" text-anchor="middle" class="lbl-sm">Users | Products | Orders | Reviews | Cart | Chatbot_Log</text>
+
+<rect x="320" y="475" width="115" height="70" rx="10" fill="#f0f0f0" stroke="#888" stroke-width="2"/>
+<text x="377" y="503" text-anchor="middle" class="lbl-dark" font-weight="700" font-size="12">File Storage</text>
+<text x="377" y="523" text-anchor="middle" class="lbl-sm">Product Images</text>
+
+<!-- Arrows -->
+<line x1="115" y1="110" x2="230" y2="175" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#arch)"/>
+<line x1="265" y1="110" x2="305" y2="175" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#arch)"/>
+<line x1="415" y1="110" x2="370" y2="175" stroke="#1a3a5c" stroke-width="1.5" marker-end="url(#arch)"/>
+<line x1="310" y1="255" x2="245" y2="320" stroke="#1a3a5c" stroke-width="1.8" marker-end="url(#arch)"/>
+<text x="260" y="295" class="lbl-sm" fill="#1a3a5c">HTTPS/JSON</text>
+<line x1="310" y1="255" x2="540" y2="320" stroke="#7b3f00" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arch)"/>
+<line x1="310" y1="255" x2="700" y2="320" stroke="#7b52ab" stroke-width="1.2" stroke-dasharray="5,3" marker-end="url(#arch)"/>
+<line x1="175" y1="410" x2="175" y2="475" stroke="#c49a1e" stroke-width="1.8" marker-end="url(#arch)"/>
+<text x="180" y="448" class="lbl-sm" fill="#7b3f00">Eloquent ORM</text>
+<line x1="245" y1="410" x2="377" y2="475" stroke="#888" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arch)"/>
+</svg>
+</div></div>
+
+<!-- ════════════════ 6. GANTT ════════════════ -->
+<div class="pane" id="p6">
+<div class="pane-title">Gantt Chart — 16 Week Development Schedule</div>
+<div class="pane-sub">4-month project timeline across 10 phases</div>
+<div class="diagram" id="gantt-container"></div>
+</div>
+
+<!-- ════════════════ 7. WIREFRAMES ════════════════ -->
+<div class="pane" id="p7">
+<div class="pane-title">Wireframes</div>
+<div class="pane-sub">Low-fidelity UI sketches for key pages</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;" id="wf-grid"></div>
+</div>
+
+<script>
+// ── TAB SWITCHING ──
+const panes = document.querySelectorAll('.pane');
+const tabs  = document.querySelectorAll('.tab');
+function show(i){
+  panes.forEach((p,j)=>{ p.classList.toggle('active',j===i); });
+  tabs.forEach((t,j)=>{ t.classList.toggle('active',j===i); });
+  if(i===6) buildGantt();
+  if(i===7) buildWireframes();
+}
+
+// ── GANTT ──
+function buildGantt(){
+  const c = document.getElementById('gantt-container');
+  if(c.querySelector('svg')) return;
+  const phases = [
+    {n:"Requirement Analysis",  s:1,  e:2,  m:1},
+    {n:"System Design",         s:3,  e:5,  m:1},
+    {n:"Environment Setup",     s:4,  e:4,  m:1},
+    {n:"Auth & User Mgmt",      s:5,  e:6,  m:2},
+    {n:"Product Management",    s:6,  e:7,  m:2},
+    {n:"Browse & Search",       s:7,  e:8,  m:2},
+    {n:"Admin Dashboard",       s:8,  e:9,  m:2},
+    {n:"Compare & Reviews",     s:9,  e:10, m:3},
+    {n:"Cart & COD Orders",     s:10, e:11, m:3},
+    {n:"Chatbot Integration",   s:11, e:12, m:3},
+    {n:"Testing & Debugging",   s:13, e:15, m:4},
+    {n:"UI Polish & Docs",      s:14, e:15, m:4},
+    {n:"Deployment",            s:15, e:16, m:4},
+  ];
+  const mColors = {1:"#1a3a5c",2:"#2d6a4f",3:"#7b3f00",4:"#4a1a6b"};
+  const mLight  = {1:"#dce8f5",2:"#d6ede3",3:"#f5e6d4",4:"#ead6f5"};
+  const LW=200, CW=38, PH=32, PADV=8, TOP=80, LEFT=210, W=LEFT+16*CW+40, H=TOP+phases.length*(PH+PADV)+60;
+  let svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" xmlns="http://www.w3.org/2000/svg">`;
+  // Month headers
+  const mNames={1:"Month 1",2:"Month 2",3:"Month 3",4:"Month 4"};
+  [[1,4],[5,8],[9,12],[13,16]].forEach(([s,e],mi)=>{
+    const x=LEFT+(s-1)*CW, w=(e-s+1)*CW, mc=mi+1;
+    svg+=`<rect x="${x}" y="10" width="${w}" height="28" rx="4" fill="${mColors[mc]}"/>`;
+    svg+=`<text x="${x+w/2}" y="29" text-anchor="middle" font-family="Lato" font-size="12" font-weight="700" fill="#fff">${mNames[mc]}</text>`;
+  });
+  // Week headers
+  for(let w=1;w<=16;w++){
+    const x=LEFT+(w-1)*CW+CW/2;
+    svg+=`<text x="${x}" y="58" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="10" fill="#888">W${w}</text>`;
+    svg+=`<line x1="${LEFT+(w-1)*CW}" y1="64" x2="${LEFT+(w-1)*CW}" y2="${H-20}" stroke="#eee" stroke-width="1"/>`;
+  }
+  // Phases
+  phases.forEach((p,i)=>{
+    const y=TOP+i*(PH+PADV);
+    const mc=p.m;
+    svg+=`<text x="${LEFT-8}" y="${y+PH/2+5}" text-anchor="end" font-family="Lato" font-size="12" fill="#333">${p.n}</text>`;
+    // background cells
+    for(let w=1;w<=16;w++){
+      const x=LEFT+(w-1)*CW;
+      svg+=`<rect x="${x}" y="${y}" width="${CW}" height="${PH}" rx="2" fill="${mLight[mc]}" opacity="0.3"/>`;
+    }
+    // filled bar
+    const bx=LEFT+(p.s-1)*CW, bw=(p.e-p.s+1)*CW;
+    svg+=`<rect x="${bx}" y="${y+4}" width="${bw}" height="${PH-8}" rx="4" fill="${mColors[mc]}" opacity="0.85"/>`;
+  });
+  // Milestones
+  const ms=[{w:2,lbl:"✓ Plan"},{w:5,lbl:"✓ Design"},{w:8,lbl:"✓ Core"},{w:12,lbl:"✓ Feats"},{w:16,lbl:"🚀 Live"}];
+  ms.forEach(m=>{
+    const x=LEFT+(m.w-1)*CW+CW/2;
+    svg+=`<polygon points="${x},${H-40} ${x-7},${H-28} ${x+7},${H-28}" fill="#c49a1e"/>`;
+    svg+=`<text x="${x}" y="${H-14}" text-anchor="middle" font-family="Lato" font-size="9" fill="#7b3f00" font-weight="700">${m.lbl}</text>`;
+  });
+  svg+="</svg>";
+  c.innerHTML=svg;
+}
+
+// ── WIREFRAMES ──
+function buildWireframes(){
+  const g=document.getElementById('wf-grid');
+  if(g.children.length) return;
+
+  const frames=[
+    {title:"Home / Product Listing",color:"#dce8f5",border:"#2e5c8a",svg:`
+      <rect x="0" y="0" width="400" height="30" fill="#1a3a5c"/>
+      <text x="12" y="20" font-family="Lato" font-size="11" fill="#fff" font-weight="700">CraftSphere</text>
+      <rect x="260" y="8" width="60" height="16" rx="3" fill="#c49a1e"/>
+      <text x="290" y="20" text-anchor="middle" font-family="Lato" font-size="9" fill="#fff">Login</text>
+      <rect x="330" y="8" width="55" height="16" rx="3" fill="rgba(255,255,255,0.2)"/>
+      <text x="357" y="20" text-anchor="middle" font-family="Lato" font-size="9" fill="#fff">Cart (0)</text>
+      <rect x="8" y="40" width="280" height="20" rx="4" fill="#f0f4f8" stroke="#ccc" stroke-width="1"/>
+      <text x="148" y="54" text-anchor="middle" font-family="Lato" font-size="9" fill="#aaa">🔍 Search products...</text>
+      <text x="8" y="80" font-family="Lato" font-size="10" fill="#555">Filter by Category:</text>
+      ${[0,1,2,3].map(i=>`<rect x="${8+i*88}" y="86" width="80" height="18" rx="9" fill="#dce8f5" stroke="#2e5c8a" stroke-width="1"/><text x="${48+i*88}" y="99" text-anchor="middle" font-family="Lato" font-size="8" fill="#1a3a5c">${['All','Batik','Pottery','Jewelry'][i]}</text>`).join('')}
+      ${[0,1,2].map(i=>`
+        <rect x="${8+i*130}" y="115" width="118" height="130" rx="6" fill="#fff" stroke="#e0e0e0" stroke-width="1"/>
+        <rect x="${8+i*130}" y="115" width="118" height="72" rx="6" fill="#f5f5f5"/>
+        <text x="${67+i*130}" y="155" text-anchor="middle" font-family="Lato" font-size="9" fill="#bbb">[ image ]</text>
+        <text x="${17+i*130}" y="202" font-family="Lato" font-size="9" font-weight="700" fill="#1a3a5c">Handcraft Item ${i+1}</text>
+        <text x="${17+i*130}" y="216" font-family="Lato" font-size="9" fill="#c0392b">Rs. ${(500+i*250).toLocaleString()}</text>
+        <text x="${17+i*130}" y="230" font-family="Lato" font-size="8" fill="#888">★★★★☆ (${12+i*7})</text>
+      `).join('')}
+    `},
+    {title:"Product Detail Page",color:"#d6ede3",border:"#2d6a4f",svg:`
+      <rect x="0" y="0" width="400" height="30" fill="#1a3a5c"/>
+      <text x="12" y="20" font-family="Lato" font-size="11" fill="#fff" font-weight="700">CraftSphere</text>
+      <text x="12" y="45" font-family="Lato" font-size="8" fill="#888">Home &gt; Pottery &gt; Blue Clay Pot</text>
+      <rect x="8" y="55" width="160" height="140" rx="6" fill="#f5f5f5" stroke="#ddd" stroke-width="1"/>
+      <text x="88" y="128" text-anchor="middle" font-family="Lato" font-size="9" fill="#bbb">[ Product Image ]</text>
+      <text x="180" y="70" font-family="Lato" font-size="12" font-weight="700" fill="#1a3a5c">Blue Clay Pot</text>
+      <text x="180" y="85" font-family="Lato" font-size="9" fill="#888">by Artisan Craft Co.</text>
+      <text x="180" y="102" font-family="Lato" font-size="11" fill="#c0392b" font-weight="700">Rs. 1,200</text>
+      <text x="180" y="118" font-family="Lato" font-size="8" fill="#2d6a4f">★★★★★ 4.8 (23 reviews)</text>
+      <text x="180" y="133" font-family="Lato" font-size="8" fill="#555">Stock: 5 available</text>
+      <text x="180" y="148" font-family="Lato" font-size="8" fill="#555" font-style="italic">Hand-crafted using traditional...</text>
+      <rect x="180" y="158" width="90" height="22" rx="4" fill="#1a3a5c"/>
+      <text x="225" y="173" text-anchor="middle" font-family="Lato" font-size="9" fill="#fff">Add to Cart</text>
+      <rect x="278" y="158" width="90" height="22" rx="4" fill="#fff" stroke="#2e5c8a" stroke-width="1"/>
+      <text x="323" y="173" text-anchor="middle" font-family="Lato" font-size="9" fill="#2e5c8a">+ Compare</text>
+      <text x="8" y="215" font-family="Lato" font-size="10" font-weight="700" fill="#1a3a5c">Customer Reviews</text>
+      ${[0,1].map(i=>`
+        <rect x="8" y="${225+i*55}" width="380" height="46" rx="4" fill="#f9f9f9" stroke="#eee" stroke-width="1"/>
+        <text x="16" y="${240+i*55}" font-family="Lato" font-size="9" font-weight="700" fill="#333">Reviewer ${i+1}</text>
+        <text x="16" y="${253+i*55}" font-family="Lato" font-size="9" fill="#c49a1e">★★★★${i===0?'★':'☆'}</text>
+        <text x="16" y="${265+i*55}" font-family="Lato" font-size="8" fill="#555">Great quality product...</text>
+      `).join('')}
+    `},
+    {title:"Shopping Cart",color:"#fff8e8",border:"#c49a1e",svg:`
+      <rect x="0" y="0" width="400" height="30" fill="#1a3a5c"/>
+      <text x="12" y="20" font-family="Lato" font-size="11" fill="#fff" font-weight="700">CraftSphere</text>
+      <text x="8" y="48" font-family="Playfair Display,serif" font-size="14" fill="#1a3a5c" font-weight="700">My Cart (3 items)</text>
+      <line x1="8" y1="54" x2="392" y2="54" stroke="#e0e0e0" stroke-width="1"/>
+      ${[0,1,2].map(i=>`
+        <rect x="8" y="${62+i*68}" width="56" height="50" rx="4" fill="#f5f5f5"/>
+        <text x="36" y="${91+i*68}" text-anchor="middle" font-family="Lato" font-size="8" fill="#bbb">img</text>
+        <text x="74" y="${78+i*68}" font-family="Lato" font-size="9" font-weight="700" fill="#1a3a5c">Product ${i+1}</text>
+        <text x="74" y="${92+i*68}" font-family="Lato" font-size="8" fill="#888">Rs. ${(800+i*400).toLocaleString()}</text>
+        <rect x="74" y="${98+i*68}" width="56" height="18" rx="4" fill="#f0f4f8" stroke="#ccc" stroke-width="1"/>
+        <text x="102" y="${111+i*68}" text-anchor="middle" font-family="Lato" font-size="9" fill="#333">- 1 +</text>
+        <text x="340" y="${88+i*68}" font-family="Lato" font-size="10" font-weight="700" fill="#1a3a5c">Rs. ${(800+i*400).toLocaleString()}</text>
+        <text x="380" y="${88+i*68}" font-family="Lato" font-size="10" fill="#c0392b">✕</text>
+        <line x1="8" y1="${130+i*68}" x2="392" y2="${130+i*68}" stroke="#f0f0f0" stroke-width="1"/>
+      `).join('')}
+      <text x="8" y="282" font-family="Lato" font-size="10" fill="#888">Subtotal:</text>
+      <text x="392" y="282" text-anchor="end" font-family="Lato" font-size="10" fill="#555">Rs. 3,000</text>
+      <text x="8" y="300" font-family="Lato" font-size="12" font-weight="700" fill="#1a3a5c">Total:</text>
+      <text x="392" y="300" text-anchor="end" font-family="Lato" font-size="13" font-weight="700" fill="#c0392b">Rs. 3,000</text>
+      <rect x="8" y="312" width="380" height="32" rx="6" fill="#1a3a5c"/>
+      <text x="198" y="332" text-anchor="middle" font-family="Lato" font-size="11" fill="#fff" font-weight="700">Proceed to Checkout</text>
+    `},
+    {title:"Seller Dashboard",color:"#fdf0f0",border:"#c0392b",svg:`
+      <rect x="0" y="0" width="400" height="30" fill="#1a3a5c"/>
+      <text x="12" y="20" font-family="Lato" font-size="11" fill="#fff" font-weight="700">CraftSphere — Seller Panel</text>
+      <rect x="0" y="30" width="100" height="310" fill="#f7f4ef" stroke="#e0e0e0" stroke-width="1"/>
+      ${["Dashboard","My Products","Orders","Add Product","Profile"].map((m,i)=>`
+        <rect x="0" y="${30+i*50}" width="100" height="46" fill="${i===1?"#1a3a5c":"transparent"}"/>
+        <text x="50" y="${58+i*50}" text-anchor="middle" font-family="Lato" font-size="10" fill="${i===1?"#fff":"#555"}">${m}</text>
+      `).join('')}
+      <text x="115" y="50" font-family="Playfair Display,serif" font-size="13" fill="#1a3a5c">My Products</text>
+      <rect x="115" y="58" width="90" height="22" rx="4" fill="#2d6a4f"/>
+      <text x="160" y="73" text-anchor="middle" font-family="Lato" font-size="9" fill="#fff">+ Add Product</text>
+      <rect x="115" y="88" width="272" height="18" rx="2" fill="#f0f4f8" stroke="#ddd" stroke-width="1"/>
+      <text x="251" y="101" text-anchor="middle" font-family="Lato" font-size="8" fill="#aaa">Search listings...</text>
+      <rect x="115" y="112" width="272" height="24" rx="0" fill="#dce8f5"/>
+      ${["Name","Price","Stock","Status","Actions"].map((h,i)=>`<text x="${123+i*56}" y="128" font-family="Lato" font-size="8" font-weight="700" fill="#1a3a5c">${h}</text>`).join('')}
+      ${[0,1,2,3].map(i=>`
+        <rect x="115" y="${136+i*34}" width="272" height="30" rx="0" fill="${i%2===0?"#fff":"#fafafa"}" stroke="#f0f0f0" stroke-width="1"/>
+        <text x="123" y="${155+i*34}" font-family="Lato" font-size="8" fill="#333">Product ${i+1}</text>
+        <text x="179" y="${155+i*34}" font-family="Lato" font-size="8" fill="#555">${(500+i*300).toLocaleString()}</text>
+        <text x="235" y="${155+i*34}" font-family="Lato" font-size="8" fill="#555">${10-i*2}</text>
+        <rect x="280" y="${142+i*34}" width="44" height="14" rx="7" fill="${i<3?"#d6ede3":"#fdf0f0"}"/>
+        <text x="302" y="${153+i*34}" text-anchor="middle" font-family="Lato" font-size="7" fill="${i<3?"#2d6a4f":"#c0392b"}">${i<3?"Active":"Inactive"}</text>
+        <text x="344" y="${155+i*34}" font-family="Lato" font-size="8" fill="#2e5c8a">Edit Del</text>
+      `).join('')}
+    `},
+  ];
+
+  frames.forEach(f=>{
+    const div=document.createElement('div');
+    div.style.cssText=`background:#fff;border:1px solid ${f.border};border-radius:8px;padding:12px;`;
+    div.innerHTML=`<div style="font-family:'Lato';font-size:12px;font-weight:700;color:${f.border};margin-bottom:8px;">${f.title}</div>
+    <svg viewBox="0 0 400 340" width="100%" xmlns="http://www.w3.org/2000/svg"
+      style="border:1px solid #f0f0f0;border-radius:4px;background:#fff;">${f.svg}</svg>`;
+    g.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>

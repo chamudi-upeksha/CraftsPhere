@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CraftSphere – Diagrams</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Code+Pro:wght@400;600&family=Lato:wght@300;400;700&display=swap');
+
+  :root {
+    --navy: #1a2744;
+    --blue: #2e5c8a;
+    --mid: #4a8bbf;
+    --light: #d6e8f5;
+    --accent: #e8a830;
+    --green: #3a8c6e;
+    --red: #c0392b;
+    --bg: #f4f7fb;
+    --white: #ffffff;
+    --text: #1a2744;
+    --muted: #6b7a99;
+    --border: #c5d5e8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--navy);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    color: white;
+    font-size: 26px;
+    letter-spacing: 0.5px;
+  }
+  header span {
+    font-family: 'Lato', sans-serif;
+    color: var(--accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid var(--accent);
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 0;
+    background: var(--navy);
+    padding: 0 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .tab {
+    padding: 12px 28px;
+    cursor: pointer;
+    color: rgba(255,255,255,0.55);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .tab.active {
+    color: white;
+    border-bottom: 3px solid var(--accent);
+  }
+  .tab:hover:not(.active) { color: rgba(255,255,255,0.8); }
+
+  .content { display: none; padding: 36px 40px; }
+  .content.active { display: block; }
+
+  /* ===== USE CASE DIAGRAM ===== */
+  .uc-canvas {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    position: relative;
+    min-height: 780px;
+  }
+
+  .uc-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--navy);
+    text-align: center;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--light);
+  }
+
+  .uc-system {
+    border: 2.5px solid var(--blue);
+    border-radius: 16px;
+    position: absolute;
+    background: #f8fbff;
+  }
+
+  .uc-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: var(--blue);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 8px 0 4px;
+  }
+
+  /* Actor */
+  .actor {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    cursor: default;
+  }
+  .actor-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .actor-icon svg { fill: white; width: 20px; height: 20px; }
+  .actor-body {
+    width: 3px;
+    height: 32px;
+    background: var(--navy);
+    position: relative;
+  }
+  .actor-body::before {
+    content: '';
+    position: absolute;
+    top: 8px; left: -16px;
+    width: 35px; height: 2px;
+    background: var(--navy);
+  }
+  .actor-legs {
+    display: flex;
+    gap: 12px;
+  }
+  .actor-leg {
+    width: 2px;
+    height: 26px;
+    background: var(--navy);
+    transform: rotate(10deg);
+  }
+  .actor-leg.right { transform: rotate(-10deg); }
+  .actor-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--navy);
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* Use case oval */
+  .usecase {
+    position: absolute;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.3;
+    padding: 8px 14px;
+    cursor: default;
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .usecase:hover {
+    transform: scale(1.04);
+    box-shadow: 0 4px 16px rgba(46,92,138,0.18);
+    z-index: 10;
+  }
+  .uc-buyer {
+    background: #e8f4fd;
+    border: 2px solid #4a8bbf;
+    color: #1a4a70;
+  }
+  .uc-seller {
+    background: #eafaf3;
+    border: 2px solid #3a8c6e;
+    color: #1a4a30;
+  }
+  .uc-shared {
+    background: #fff8e8;
+    border: 2px solid #e8a830;
+    color: #6b4a00;
+  }
+  .uc-admin {
+    background: #fdf0f0;
+    border: 2px solid #c0392b;
+    color: #6b0000;
+  }
+  .uc-chatbot {
+    background: #f3eafd;
+    border: 2px solid #7b52ab;
+    color: #3d1a6b;
+  }
+
+  /* SVG lines */
+  .uc-svg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+
+  /* Legend */
+  .uc-legend {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    padding: 16px 20px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .legend-dot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 2px solid;
+  }
+
+  /* ===== ER DIAGRAM ===== */
+  .er-canvas {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    overflow-x: auto;
+  }
+  .er-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    color: var(--navy);
+    text-align: center;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--light);
+  }
+
+  .er-grid {
+    position: relative;
+    min-height: 860px;
+    min-width: 900px;
+  }
+
+  .er-entity {
+    position: absolute;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(26,39,68,0.12);
+    min-width: 155px;
+  }
+  .er-entity-header {
+    padding: 9px 14px;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+  .er-entity-header .icon { font-size: 14px; }
+  .er-attr {
+    padding: 5px 14px;
+    font-family: 'Source Code Pro', monospace;
+    font-size: 11px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    border-top: 1px solid #f0f4f8;
+    color: var(--text);
+    line-height: 1.4;
+  }
+  .er-attr:hover { background: #f8fbff; }
+  .pk { color: var(--accent); font-weight: 700; }
+  .fk { color: var(--blue); font-weight: 600; }
+  .attr-tag {
+    font-size: 9px;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+  }
+  .tag-pk { background: #fff3cd; color: #8a6000; border: 1px solid #e8a830; }
+  .tag-fk { background: #d6e8f5; color: #1a4a70; border: 1px solid #4a8bbf; }
+  .tag-uq { background: #e8f5e9; color: #1a5c30; border: 1px solid #3a8c6e; }
+
+  .er-svg {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+  }
+
+  .rel-label {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 10px;
+    fill: var(--muted);
+  }
+
+  /* Cardinality badges */
+  .card {
+    font-family: 'Source Code Pro', monospace;
+    font-size: 11px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CraftSphere</h1>
+  <span>System Diagrams</span>
+</header>
+
+<div class="tabs">
+  <div class="tab active" onclick="showTab('usecase')">Use Case Diagram</div>
+  <div class="tab" onclick="showTab('er')">ER Diagram</div>
+</div>
+
+<!-- USE CASE TAB -->
+<div class="content active" id="tab-usecase">
+  <div class="uc-canvas" id="uc-canvas">
+    <div class="uc-title">CraftSphere — Use Case Diagram</div>
+
+    <!-- System boundary -->
+    <div class="uc-system" style="left:160px;top:60px;width:640px;height:660px;">
+      <div class="uc-label">CraftSphere System</div>
+    </div>
+
+    <!-- BUYER Use Cases -->
+    <div class="usecase uc-shared" style="left:195px;top:100px;width:150px;height:46px;">Register / Login</div>
+    <div class="usecase uc-buyer" style="left:195px;top:168px;width:150px;height:46px;">Browse Products</div>
+    <div class="usecase uc-buyer" style="left:195px;top:236px;width:150px;height:46px;">Search & Filter</div>
+    <div class="usecase uc-buyer" style="left:195px;top:304px;width:150px;height:46px;">Compare Products</div>
+    <div class="usecase uc-buyer" style="left:195px;top:372px;width:150px;height:46px;">View Reviews & Ratings</div>
+    <div class="usecase uc-buyer" style="left:195px;top:450px;width:150px;height:46px;">Add to Cart</div>
+    <div class="usecase uc-buyer" style="left:195px;top:518px;width:150px;height:46px;">Place Order (COD)</div>
+    <div class="usecase uc-buyer" style="left:195px;top:586px;width:150px;height:46px;">Write Review</div>
+
+    <!-- SELLER Use Cases -->
+    <div class="usecase uc-seller" style="left:500px;top:100px;width:150px;height:46px;">Register / Login</div>
+    <div class="usecase uc-seller" style="left:500px;top:168px;width:150px;height:46px;">Add Product</div>
+    <div class="usecase uc-seller" style="left:500px;top:236px;width:150px;height:46px;">Edit / Delete Product</div>
+    <div class="usecase uc-seller" style="left:500px;top:304px;width:150px;height:46px;">Manage Listings</div>
+    <div class="usecase uc-seller" style="left:500px;top:372px;width:150px;height:46px;">View Orders</div>
+    <div class="usecase uc-seller" style="left:500px;top:450px;width:150px;height:46px;">Update Order Status</div>
+
+    <!-- CHATBOT use case -->
+    <div class="usecase uc-chatbot" style="left:348px;top:586px;width:150px;height:46px;">Use Chatbot</div>
+
+    <!-- ADMIN use cases outside system? No – inside -->
+    <div class="usecase uc-admin" style="left:348px;top:518px;width:150px;height:46px;">Manage Users</div>
+
+    <!-- ACTORS -->
+    <!-- Buyer -->
+    <div class="actor" style="left:58px;top:330px;">
+      <div class="actor-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+      </div>
+      <div class="actor-body"></div>
+      <div class="actor-legs"><div class="actor-leg"></div><div class="actor-leg right"></div></div>
+      <div class="actor-name">Buyer</div>
+    </div>
+
+    <!-- Seller -->
+    <div class="actor" style="left:820px;top:290px;">
+      <div class="actor-icon" style="background:var(--green)">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+      </div>
+      <div class="actor-body" style="background:var(--green)"></div>
+      <div class="actor-legs"><div class="actor-leg" style="background:var(--green)"></div><div class="actor-leg right" style="background:var(--green)"></div></div>
+      <div class="actor-name">Seller</div>
+    </div>
+
+    <!-- Admin -->
+    <div class="actor" style="left:820px;top:490px;">
+      <div class="actor-icon" style="background:var(--red)">
+        <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+      </div>
+      <div class="actor-body" style="background:var(--red)"></div>
+      <div class="actor-legs"><div class="actor-leg" style="background:var(--red)"></div><div class="actor-leg right" style="background:var(--red)"></div></div>
+      <div class="actor-name">Admin</div>
+    </div>
+
+    <!-- Chatbot actor -->
+    <div class="actor" style="left:390px;top:668px;">
+      <div class="actor-icon" style="background:#7b52ab">
+        <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/></svg>
+      </div>
+      <div class="actor-body" style="background:#7b52ab"></div>
+      <div class="actor-legs"><div class="actor-leg" style="background:#7b52ab"></div><div class="actor-leg right" style="background:#7b52ab"></div></div>
+      <div class="actor-name">Chatbot</div>
+    </div>
+
+    <!-- SVG connection lines -->
+    <svg class="uc-svg" viewBox="0 0 900 750" xmlns="http://www.w3.org/2000/svg">
+      <!-- Buyer lines -->
+      <line x1="102" y1="375" x2="195" y2="123" stroke="#4a8bbf" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <line x1="102" y1="375" x2="195" y2="191" stroke="#4a8bbf" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <line x1="102" y1="375" x2="195" y2="259" stroke="#4a8bbf" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <line x1="102" y1="375" x2="195" y2="327" stroke="#4a8bbf" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <line x1="102" y1="375" x2="195" y2="395" stroke="#4a8bbf" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <line x1="102" y1="375" x2="195" y2="473" stroke="#4a8bbf" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <line x1="102" y1="375" x2="195" y2="541" stroke="#4a8bbf" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <line x1="102" y1="375" x2="195" y2="609" stroke="#4a8bbf" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <!-- Seller lines -->
+      <line x1="852" y1="340" x2="650" y2="123" stroke="#3a8c6e" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <line x1="852" y1="340" x2="650" y2="191" stroke="#3a8c6e" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <line x1="852" y1="340" x2="650" y2="259" stroke="#3a8c6e" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <line x1="852" y1="340" x2="650" y2="327" stroke="#3a8c6e" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <line x1="852" y1="340" x2="650" y2="395" stroke="#3a8c6e" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <line x1="852" y1="340" x2="650" y2="473" stroke="#3a8c6e" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <!-- Admin lines -->
+      <line x1="852" y1="540" x2="498" y2="541" stroke="#c0392b" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <!-- Chatbot lines -->
+      <line x1="420" y1="668" x2="420" y2="632" stroke="#7b52ab" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <!-- Shared login for buyer+seller -->
+      <line x1="500" y1="123" x2="345" y2="123" stroke="#888" stroke-width="1" stroke-dasharray="6,3" opacity="0.5"/>
+      <text x="390" y="117" font-size="9" fill="#888" font-family="Source Code Pro" text-anchor="middle">«extend»</text>
+    </svg>
+  </div>
+
+  <div class="uc-legend">
+    <div class="legend-item"><div class="legend-dot" style="background:#e8f4fd;border-color:#4a8bbf;"></div> Buyer Actions</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#eafaf3;border-color:#3a8c6e;"></div> Seller Actions</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#fff8e8;border-color:#e8a830;"></div> Shared (Buyer &amp; Seller)</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#fdf0f0;border-color:#c0392b;"></div> Admin Actions</div>
+    <div class="legend-item"><div class="legend-dot" style="background:#f3eafd;border-color:#7b52ab;"></div> Chatbot</div>
+  </div>
+</div>
+
+<!-- ER DIAGRAM TAB -->
+<div class="content" id="tab-er">
+  <div class="er-canvas">
+    <div class="er-title">CraftSphere — Entity Relationship Diagram</div>
+    <div class="er-grid" id="er-grid">
+
+      <!-- USER entity -->
+      <div class="er-entity" id="e-user" style="left:20px;top:20px;">
+        <div class="er-entity-header" style="background:var(--navy)"><span class="icon">👤</span> USER</div>
+        <div class="er-attr"><span class="attr-tag tag-pk">PK</span> user_id <span class="pk">INT</span></div>
+        <div class="er-attr">name <span style="color:var(--muted);font-size:10px;">VARCHAR(100)</span></div>
+        <div class="er-attr">email <span style="color:var(--muted);font-size:10px;">VARCHAR(150)</span> <span class="attr-tag tag-uq">UQ</span></div>
+        <div class="er-attr">password <span style="color:var(--muted);font-size:10px;">VARCHAR(255)</span></div>
+        <div class="er-attr">role <span style="color:var(--muted);font-size:10px;">ENUM(buyer,seller,admin)</span></div>
+        <div class="er-attr">phone <span style="color:var(--muted);font-size:10px;">VARCHAR(20)</span></div>
+        <div class="er-attr">address <span style="color:var(--muted);font-size:10px;">TEXT</span></div>
+        <div class="er-attr">created_at <span style="color:var(--muted);font-size:10px;">DATETIME</span></div>
+      </div>
+
+      <!-- PRODUCT entity -->
+      <div class="er-entity" id="e-product" style="left:310px;top:20px;">
+        <div class="er-entity-header" style="background:var(--blue)"><span class="icon">🪆</span> PRODUCT</div>
+        <div class="er-attr"><span class="attr-tag tag-pk">PK</span> product_id <span class="pk">INT</span></div>
+        <div class="er-attr"><span class="attr-tag tag-fk">FK</span> seller_id <span class="fk">→ USER</span></div>
+        <div class="er-attr"><span class="attr-tag tag-fk">FK</span> category_id <span class="fk">→ CATEGORY</span></div>
+        <div class="er-attr">name <span style="color:var(--muted);font-size:10px;">VARCHAR(200)</span></div>
+        <div class="er-attr">description <span style="color:var(--muted);font-size:10px;">TEXT</span></div>
+        <div class="er-attr">price <span style="color:var(--muted);font-size:10px;">DECIMAL(10,2)</span></div>
+        <div class="er-attr">stock_qty <span style="color:var(--muted);font-size:10px;">INT</span></div>
+        <div class="er-attr">image_url <span style="color:var(--muted);font-size:10px;">VARCHAR(255)</span></div>
+        <div class="er-attr">status <span style="color:var(--muted);font-size:10px;">ENUM(active,inactive)</span></div>
+        <div class="er-attr">created_at <span style="color:var(--muted);font-size:10px;">DATETIME</span></div>
+      </div>
+
+      <!-- CATEGORY entity -->
+      <div class="er-entity" id="e-category" style="left:600px;top:20px;">
+        <div class="er-entity-header" style="background:#5b6abf"><span class="icon">🏷️</span> CATEGORY</div>
+        <div class="er-attr"><span class="attr-tag tag-pk">PK</span> category_id <span class="pk">INT</span></div>
+        <div class="er-attr">name <span style="color:var(--muted);font-size:10px;">VARCHAR(100)</span></div>
+        <div class="er-attr">description <span style="color:var(--muted);font-size:10px;">TEXT</span></div>
+      </div>
+
+      <!-- CART entity -->
+      <div class="er-entity" id="e-cart" style="left:20px;top:380px;">
+        <div class="er-entity-header" style="background:#e8a830"><span class="icon">🛒</span> CART</div>
+        <div class="er-attr"><span class="attr-tag tag-pk">PK</span> cart_id <span class="pk">INT</span></div>
+        <div class="er-attr"><span class="attr-tag tag-fk">FK</span> buyer_id <span class="fk">→ USER</span></div>
+        <div class="er-attr">created_at <span style="color:var(--muted);font-size:10px;">DATETIME</span></div>
+      </div>
+
+      <!-- CART_ITEM entity -->
+      <div class="er-entity" id="e-cartitem" style="left:230px;top:380px;">
+        <div class="er-entity-header" style="background:#c87a10"><span class="icon">📦</span> CART_ITEM</div>
+        <div class="er-attr"><span class="attr-tag tag-pk">PK</span> cart_item_id <span class="pk">INT</span></div>
+        <div class="er-attr"><span class="attr-tag tag-fk">FK</span> cart_id <span class="fk">→ CART</span></div>
+        <div class="er-attr"><span class="attr-tag tag-fk">FK</span> product_id <span class="fk">→ PRODUCT</span></div>
+        <div class="er-attr">quantity <span style="color:var(--muted);font-size:10px;">INT</span></div>
+      </div>
+
+      <!-- ORDER entity -->
+      <div class="er-entity" id="e-order" style="left:460px;top:360px;">
+        <div class="er-entity-header" style="background:var(--green)"><span class="icon">📋</span> ORDER</div>
+        <div class="er-attr"><span class="attr-tag tag-pk">PK</span> order_id <span class="pk">INT</span></div>
+        <div class="er-attr"><span class="attr-tag tag-fk">FK</span> buyer_id <span class="fk">→ USER</span></div>
+        <div class="er-attr">total_amount <span style="color:var(--muted);font-size:10px;">DECIMAL(10,2)</span></div>
+        <div class="er-attr">payment_method <span style="color:var(--muted);font-size:10px;">ENUM(COD)</span></div>
+        <div class="er-attr">status <span style="color:var(--muted);font-size:10px;">ENUM(pending,confirmed,delivered,cancelled)</span></div>
+        <div class="er-attr">delivery_address <span style="color:var(--muted);font-size:10px;">TEXT</span></div>
+        <div class="er-attr">created_at <span style="color:var(--muted);font-size:10px;">DATETIME</span></div>
+      </div>
+
+      <!-- ORDER_ITEM entity -->
+      <div class="er-entity" id="e-orderitem" style="left:690px;top:360px;">
+        <div class="er-entity-header" style="background:#2a7c5e"><span class="icon">📦</span> ORDER_ITEM</div>
+        <div class="er-attr"><span class="attr-tag tag-pk">PK</span> order_item_id <span class="pk">INT</span></div>
+        <div class="er-attr"><span class="attr-tag tag-fk">FK</span> order_id <span class="fk">→ ORDER</span></div>
+        <div class="er-attr"><span class="attr-tag tag-fk">FK</span> product_id <span class="fk">→ PRODUCT</span></div>
+        <div class="er-attr">quantity <span style="color:var(--muted);font-size:10px;">INT</span></div>
+        <div class="er-attr">unit_price <span style="color:var(--muted);font-size:10px;">DECIMAL(10,2)</span></div>
+      </div>
+
+      <!-- REVIEW entity -->
+      <div class="er-entity" id="e-review" style="left:310px;top:660px;">
+        <div class="er-entity-header" style="background:#c0392b"><span class="icon">⭐</span> REVIEW</div>
+        <div class="er-attr"><span class="attr-tag tag-pk">PK</span> review_id <span class="pk">INT</span></div>
+        <div class="er-attr"><span class="attr-tag tag-fk">FK</span> product_id <span class="fk">→ PRODUCT</span></div>
+        <div class="er-attr"><span class="attr-tag tag-fk">FK</span> buyer_id <span class="fk">→ USER</span></div>
+        <div class="er-attr">rating <span style="color:var(--muted);font-size:10px;">TINYINT(1–5)</span></div>
+        <div class="er-attr">comment <span style="color:var(--muted);font-size:10px;">TEXT</span></div>
+        <div class="er-attr">created_at <span style="color:var(--muted);font-size:10px;">DATETIME</span></div>
+      </div>
+
+      <!-- CHATBOT_LOG entity -->
+      <div class="er-entity" id="e-chatbot" style="left:600px;top:660px;">
+        <div class="er-entity-header" style="background:#7b52ab"><span class="icon">🤖</span> CHATBOT_LOG</div>
+        <div class="er-attr"><span class="attr-tag tag-pk">PK</span> log_id <span class="pk">INT</span></div>
+        <div class="er-attr"><span class="attr-tag tag-fk">FK</span> user_id <span class="fk">→ USER</span></div>
+        <div class="er-attr">user_message <span style="color:var(--muted);font-size:10px;">TEXT</span></div>
+        <div class="er-attr">bot_response <span style="color:var(--muted);font-size:10px;">TEXT</span></div>
+        <div class="er-attr">created_at <span style="color:var(--muted);font-size:10px;">DATETIME</span></div>
+      </div>
+
+      <!-- SVG Relationship Lines -->
+      <svg class="er-svg" viewBox="0 0 900 860" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L0,6 L8,3 z" fill="var(--muted)"/>
+          </marker>
+        </defs>
+
+        <!-- USER → PRODUCT (seller writes products) 1:M -->
+        <path d="M185,100 L310,100" stroke="var(--blue)" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+        <text x="220" y="94" class="rel-label">1</text>
+        <text x="288" y="94" class="rel-label">M</text>
+        <text x="228" y="115" class="rel-label" font-size="9">places</text>
+
+        <!-- PRODUCT → CATEGORY M:1 -->
+        <path d="M465,60 L600,60" stroke="#5b6abf" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+        <text x="475" y="54" class="rel-label">M</text>
+        <text x="576" y="54" class="rel-label">1</text>
+        <text x="500" y="75" class="rel-label" font-size="9">belongs to</text>
+
+        <!-- USER → CART (buyer has cart) 1:1 -->
+        <path d="M100,280 L100,380" stroke="var(--accent)" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+        <text x="105" y="320" class="rel-label">1</text>
+        <text x="105" y="370" class="rel-label">1</text>
+        <text x="110" y="345" class="rel-label" font-size="9">has</text>
+
+        <!-- CART → CART_ITEM 1:M -->
+        <path d="M190,420 L230,420" stroke="var(--accent)" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+        <text x="196" y="414" class="rel-label">1</text>
+        <text x="218" y="414" class="rel-label">M</text>
+        <text x="195" y="435" class="rel-label" font-size="9">contains</text>
+
+        <!-- CART_ITEM → PRODUCT M:1 -->
+        <path d="M385,390 C420,340 400,200 390,150" stroke="var(--blue)" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+        <text x="400" y="280" class="rel-label">M→1</text>
+
+        <!-- USER → ORDER (buyer places order) 1:M -->
+        <path d="M185,200 C330,200 430,300 510,360" stroke="var(--green)" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+        <text x="290" y="265" class="rel-label">1</text>
+        <text x="490" y="352" class="rel-label">M</text>
+        <text x="310" y="285" class="rel-label" font-size="9">places</text>
+
+        <!-- ORDER → ORDER_ITEM 1:M -->
+        <path d="M640,420 L690,420" stroke="var(--green)" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+        <text x="646" y="414" class="rel-label">1</text>
+        <text x="678" y="414" class="rel-label">M</text>
+        <text x="645" y="435" class="rel-label" font-size="9">contains</text>
+
+        <!-- ORDER_ITEM → PRODUCT M:1 -->
+        <path d="M750,360 C750,200 500,150 460,150" stroke="var(--blue)" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+        <text x="700" y="240" class="rel-label">M→1</text>
+
+        <!-- REVIEW → PRODUCT M:1 -->
+        <path d="M390,660 L390,290" stroke="#c0392b" stroke-width="1.8" fill="none" marker-end="url(#arrow)"/>
+        <text x="396" y="490" class="rel-label">M→1</text>
+
+        <!-- REVIEW → USER (buyer writes review) M:1 -->
+        <path d="M310,700 C200,700 100,600 100,280" stroke="#c0392b" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+        <text x="115" y="530" class="rel-label">M→1</text>
+
+        <!-- CHATBOT_LOG → USER M:1 -->
+        <path d="M600,720 C540,720 200,700 185,200" stroke="#7b52ab" stroke-width="1.5" fill="none" stroke-dasharray="5,3" marker-end="url(#arrow)"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="uc-legend" style="margin-top:16px;">
+    <div class="legend-item"><span style="font-size:13px;">🔑</span> <span class="attr-tag tag-pk" style="font-size:11px;">PK</span> Primary Key</div>
+    <div class="legend-item"><span style="font-size:13px;">🔗</span> <span class="attr-tag tag-fk" style="font-size:11px;">FK</span> Foreign Key</div>
+    <div class="legend-item"><span style="font-size:13px;">✔️</span> <span class="attr-tag tag-uq" style="font-size:11px;">UQ</span> Unique</div>
+    <div class="legend-item" style="margin-left:12px;"> ——— Relationship (solid)</div>
+    <div class="legend-item"> - - - Reference (dashed)</div>
+    <div class="legend-item"> 1 : M &nbsp; One-to-Many</div>
+  </div>
+</div>
+
+<script>
+  function showTab(name) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+    document.getElementById('tab-' + name).classList.add('active');
+    event.target.classList.add('active');
+  }
+</script>
+</body>
+</html>

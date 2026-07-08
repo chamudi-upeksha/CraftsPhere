@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CraftSphere – UI/UX Wireframes</title>
+<link href="https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@200;300;400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white:#ffffff; --off:#f5f5f7; --mid:#86868b;
+  --dark:#1d1d1f; --ink:#333336; --rule:#d2d2d7;
+  --blue:#0071e3; --blue-h:#0077ed;
+  --gold:#c49a1e; --green:#2d6a4f; --red:#c0392b;
+  --glass:rgba(255,255,255,0.72);
+  --r:12px; --r2:18px;
+  font-size:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'SF Pro Display',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--off);color:var(--dark);min-height:100vh;}
+
+/* ── TOP NAV ── */
+.site-nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(245,245,247,0.88);
+  backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--rule);
+  padding:0 40px;
+  display:flex;align-items:center;gap:32px;height:52px;
+}
+.site-nav .logo{
+  font-family:'Playfair Display',serif;
+  font-size:18px;font-weight:700;color:var(--dark);
+  text-decoration:none;margin-right:auto;
+}
+.site-nav a{font-size:12px;color:var(--mid);text-decoration:none;letter-spacing:.2px;}
+.site-nav a:hover{color:var(--dark);}
+.page-tabs{
+  display:flex;gap:0;background:rgba(245,245,247,0.88);
+  backdrop-filter:blur(20px);
+  padding:0 40px;border-bottom:1px solid var(--rule);
+  overflow-x:auto;
+}
+.pt{
+  padding:12px 20px;cursor:pointer;
+  font-size:12px;font-weight:600;letter-spacing:.3px;
+  color:var(--mid);border-bottom:2px solid transparent;
+  white-space:nowrap;transition:all .2s;
+}
+.pt.active{color:var(--dark);border-bottom-color:var(--dark);}
+
+/* ── CONTENT ── */
+.page-content{display:none;} .page-content.active{display:block;}
+
+/* ── PAGE WRAPPERS ── */
+.wf-page{
+  background:var(--white);
+  border:1px solid var(--rule);
+  border-radius:var(--r2);
+  overflow:hidden;
+  box-shadow:0 4px 40px rgba(0,0,0,.06);
+}
+.section-label{
+  font-size:11px;font-weight:600;letter-spacing:2px;
+  text-transform:uppercase;color:var(--mid);
+  margin:40px 0 16px;padding-left:4px;
+}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.pad{padding:32px 40px 48px;}
+
+/* ══════════════════════════════════════════
+   1. HOME PAGE WIREFRAME
+══════════════════════════════════════════ */
+.nav-bar{
+  background:rgba(255,255,255,.84);
+  backdrop-filter:saturate(180%) blur(20px);
+  border-bottom:1px solid var(--rule);
+  padding:0 24px;height:48px;
+  display:flex;align-items:center;gap:20px;
+}
+.nav-logo{font-family:'Playfair Display',serif;font-size:16px;font-weight:700;margin-right:auto;}
+.nav-link{font-size:12px;color:var(--mid);}
+.nav-search{
+  background:var(--off);border:1px solid var(--rule);
+  border-radius:8px;padding:6px 12px;font-size:12px;
+  color:var(--mid);width:200px;
+}
+.nav-cart{
+  background:var(--dark);color:#fff;
+  border-radius:8px;padding:6px 14px;
+  font-size:12px;font-weight:600;
+}
+
+/* Hero */
+.hero{
+  background:linear-gradient(145deg,#1d1d1f 0%,#2d2d2f 60%,#1a3a5c 100%);
+  padding:80px 48px;
+  display:flex;align-items:center;gap:48px;min-height:400px;
+}
+.hero-left{flex:1;}
+.hero-eyebrow{
+  font-size:13px;letter-spacing:3px;text-transform:uppercase;
+  color:var(--gold);margin-bottom:16px;font-weight:600;
+}
+.hero-h1{
+  font-family:'Playfair Display',serif;
+  font-size:52px;line-height:1.08;
+  color:#fff;margin-bottom:20px;font-weight:700;
+}
+.hero-sub{font-size:17px;color:rgba(255,255,255,.7);line-height:1.6;margin-bottom:32px;max-width:460px;}
+.btn-row{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--white);color:var(--dark);
+  border-radius:24px;padding:12px 24px;
+  font-size:14px;font-weight:600;cursor:pointer;border:none;
+}
+.btn-secondary{
+  background:transparent;color:#fff;
+  border:1.5px solid rgba(255,255,255,.5);
+  border-radius:24px;padding:12px 24px;
+  font-size:14px;font-weight:600;cursor:pointer;
+}
+.hero-right{flex:0 0 380px;}
+.hero-card{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:20px;padding:24px;backdrop-filter:blur(20px);
+}
+.hero-card-title{color:#fff;font-size:14px;font-weight:600;margin-bottom:12px;}
+.hc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.hc-item{
+  background:rgba(255,255,255,.08);
+  border-radius:12px;padding:12px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.hci-img{height:60px;background:rgba(255,255,255,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.hci-name{font-size:11px;color:rgba(255,255,255,.8);font-weight:500;}
+.hci-price{font-size:12px;color:var(--gold);font-weight:600;}
+
+/* Category strip */
+.cat-strip{
+  padding:28px 24px;
+  border-bottom:1px solid var(--rule);
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+}
+.cat-chip{
+  background:var(--off);border:1px solid var(--rule);
+  border-radius:20px;padding:8px 16px;
+  font-size:12px;font-weight:500;color:var(--ink);cursor:pointer;
+}
+.cat-chip.active{background:var(--dark);color:#fff;border-color:var(--dark);}
+
+/* Product grid */
+.prod-section{padding:36px 24px;}
+.sec-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:20px;}
+.sec-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;}
+.sec-link{font-size:13px;color:var(--blue);}
+.prod-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.prod-card{
+  background:var(--off);border-radius:16px;
+  overflow:hidden;cursor:pointer;
+  transition:transform .2s,box-shadow .2s;
+}
+.prod-card:hover{transform:translateY(-3px);box-shadow:0 8px 32px rgba(0,0,0,.1);}
+.pc-img{
+  height:160px;display:flex;align-items:center;
+  justify-content:center;font-size:32px;
+  background:linear-gradient(135deg,#f5f5f7,#e8e8ed);
+}
+.pc-body{padding:14px;}
+.pc-name{font-size:13px;font-weight:600;margin-bottom:4px;color:var(--dark);}
+.pc-seller{font-size:11px;color:var(--mid);margin-bottom:6px;}
+.pc-footer{display:flex;justify-content:space-between;align-items:center;}
+.pc-price{font-size:14px;font-weight:700;color:var(--dark);}
+.pc-rating{font-size:11px;color:var(--gold);}
+
+/* ══════════════════════════════════════════
+   2. PRODUCT DETAIL WIREFRAME
+══════════════════════════════════════════ */
+.breadcrumb{padding:14px 24px;font-size:12px;color:var(--mid);border-bottom:1px solid var(--rule);}
+.breadcrumb span{color:var(--dark);}
+.detail-layout{display:grid;grid-template-columns:1fr 420px;min-height:520px;}
+.detail-gallery{
+  background:var(--off);padding:32px;
+  border-right:1px solid var(--rule);
+}
+.main-img{
+  background:linear-gradient(135deg,#e8e8ed,#d8d8df);
+  border-radius:16px;height:320px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:64px;margin-bottom:14px;
+}
+.thumb-row{display:flex;gap:10px;}
+.thumb{
+  width:68px;height:68px;background:linear-gradient(135deg,#f0f0f5,#e0e0e7);
+  border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-size:20px;cursor:pointer;border:2px solid transparent;
+}
+.thumb.active{border-color:var(--dark);}
+.detail-info{padding:36px 28px;display:flex;flex-direction:column;gap:16px;}
+.di-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(45,106,79,.1);color:var(--green);
+  border-radius:20px;padding:4px 12px;font-size:11px;font-weight:600;width:fit-content;
+}
+.di-title{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;line-height:1.2;}
+.di-seller{font-size:13px;color:var(--mid);}
+.di-rating{display:flex;align-items:center;gap:8px;}
+.stars{color:var(--gold);font-size:15px;letter-spacing:1px;}
+.di-price{font-size:32px;font-weight:700;color:var(--dark);}
+.di-price-sub{font-size:12px;color:var(--mid);margin-top:-8px;}
+.di-row{display:flex;gap:10px;}
+.btn-add{
+  flex:1;background:var(--dark);color:#fff;
+  border:none;border-radius:12px;
+  padding:14px 20px;font-size:14px;font-weight:600;cursor:pointer;
+}
+.btn-compare{
+  background:var(--off);color:var(--dark);
+  border:1px solid var(--rule);border-radius:12px;
+  padding:14px 20px;font-size:13px;font-weight:600;cursor:pointer;
+}
+.di-spec{background:var(--off);border-radius:12px;padding:16px;}
+.ds-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--rule);font-size:12.5px;}
+.ds-row:last-child{border-bottom:none;}
+.ds-key{color:var(--mid);}
+.ds-val{font-weight:600;color:var(--dark);}
+
+/* ══════════════════════════════════════════
+   3. CART + CHECKOUT WIREFRAME
+══════════════════════════════════════════ */
+.checkout-layout{display:grid;grid-template-columns:1fr 380px;min-height:500px;}
+.cart-side{padding:32px 28px;border-right:1px solid var(--rule);}
+.cs-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;margin-bottom:6px;}
+.cs-count{font-size:13px;color:var(--mid);margin-bottom:24px;}
+.cart-item-row{
+  display:flex;align-items:center;gap:16px;
+  padding:16px 0;border-bottom:1px solid var(--rule);
+}
+.ci-thumb{
+  width:80px;height:80px;background:var(--off);
+  border-radius:12px;display:flex;align-items:center;
+  justify-content:center;font-size:28px;flex-shrink:0;
+}
+.ci-info{flex:1;}
+.ci-name{font-size:14px;font-weight:600;margin-bottom:4px;}
+.ci-seller{font-size:12px;color:var(--mid);margin-bottom:8px;}
+.qty-ctrl{
+  display:inline-flex;align-items:center;gap:0;
+  background:var(--off);border-radius:8px;
+  border:1px solid var(--rule);overflow:hidden;
+}
+.qty-btn{
+  width:32px;height:30px;background:none;border:none;
+  font-size:16px;cursor:pointer;color:var(--dark);
+}
+.qty-val{
+  padding:0 12px;font-size:13px;font-weight:600;
+  border-left:1px solid var(--rule);border-right:1px solid var(--rule);
+  line-height:30px;
+}
+.ci-price{font-size:15px;font-weight:700;color:var(--dark);}
+.ci-del{font-size:18px;color:var(--mid);cursor:pointer;padding:4px;}
+
+/* Summary panel */
+.summary-side{
+  padding:32px 24px;background:var(--off);
+  display:flex;flex-direction:column;gap:16px;
+}
+.sum-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;}
+.sum-row{display:flex;justify-content:space-between;font-size:13.5px;}
+.sum-row.total{font-size:16px;font-weight:700;border-top:1px solid var(--rule);padding-top:14px;margin-top:4px;}
+.sum-row .val{font-weight:600;}
+.checkout-form{background:var(--white);border-radius:14px;padding:18px;}
+.cf-title{font-size:13px;font-weight:700;margin-bottom:12px;color:var(--dark);}
+.cf-input{
+  width:100%;background:var(--off);border:1px solid var(--rule);
+  border-radius:8px;padding:10px 12px;font-size:12.5px;
+  margin-bottom:8px;color:var(--dark);outline:none;
+}
+.cf-input:focus{border-color:var(--dark);}
+.cod-badge{
+  background:rgba(45,106,79,.08);border:1px solid rgba(45,106,79,.2);
+  border-radius:10px;padding:12px 14px;
+  display:flex;align-items:center;gap:8px;
+  font-size:12.5px;color:var(--green);font-weight:600;
+}
+.btn-order{
+  width:100%;background:var(--dark);color:#fff;
+  border:none;border-radius:12px;
+  padding:15px;font-size:14px;font-weight:700;cursor:pointer;
+}
+
+/* ══════════════════════════════════════════
+   4. SELLER DASHBOARD WIREFRAME
+══════════════════════════════════════════ */
+.dash-layout{display:grid;grid-template-columns:220px 1fr;min-height:580px;}
+.sidebar{background:var(--dark);padding:28px 0;display:flex;flex-direction:column;}
+.sb-logo{
+  font-family:'Playfair Display',serif;
+  font-size:17px;color:#fff;font-weight:700;
+  padding:0 20px 24px;border-bottom:1px solid rgba(255,255,255,.1);
+  margin-bottom:8px;
+}
+.sb-section{
+  font-size:10px;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,.35);padding:20px 20px 8px;
+}
+.sb-item{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 20px;font-size:13px;color:rgba(255,255,255,.6);
+  cursor:pointer;border-left:3px solid transparent;
+}
+.sb-item.active{
+  color:#fff;background:rgba(255,255,255,.06);
+  border-left-color:var(--gold);
+}
+.sb-icon{font-size:15px;width:18px;text-align:center;}
+.dash-main{padding:28px;background:var(--white);}
+.dash-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;}
+.dash-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;}
+.btn-sm{
+  background:var(--dark);color:#fff;
+  border:none;border-radius:8px;
+  padding:9px 18px;font-size:12px;font-weight:600;cursor:pointer;
+}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.stat-card{
+  background:var(--off);border-radius:12px;padding:18px;
+}
+.sc-label{font-size:11px;color:var(--mid);margin-bottom:6px;letter-spacing:.5px;}
+.sc-val{font-size:24px;font-weight:700;color:var(--dark);}
+.sc-change{font-size:11px;color:var(--green);margin-top:4px;}
+.table-wrap{border:1px solid var(--rule);border-radius:12px;overflow:hidden;}
+.table-head{
+  display:grid;grid-template-columns:3fr 1fr 1fr 1fr 80px;
+  background:var(--off);padding:10px 16px;
+  font-size:11px;font-weight:600;color:var(--mid);letter-spacing:.5px;text-transform:uppercase;
+}
+.table-row{
+  display:grid;grid-template-columns:3fr 1fr 1fr 1fr 80px;
+  padding:12px 16px;border-top:1px solid var(--rule);
+  align-items:center;font-size:13px;
+}
+.table-row:hover{background:var(--off);}
+.status-badge{
+  display:inline-block;border-radius:6px;padding:3px 9px;
+  font-size:11px;font-weight:600;
+}
+.sb-active{background:rgba(45,106,79,.1);color:var(--green);}
+.sb-pending{background:rgba(196,154,30,.1);color:var(--gold);}
+.sb-inactive{background:rgba(192,57,43,.1);color:var(--red);}
+.act-btns{display:flex;gap:6px;}
+.act-btn{
+  font-size:11px;color:var(--blue);
+  background:none;border:none;cursor:pointer;font-weight:500;
+}
+
+/* ══════════════════════════════════════════
+   5. COMPARE PAGE WIREFRAME
+══════════════════════════════════════════ */
+.cmp-bar{
+  background:var(--off);padding:14px 24px;
+  border-bottom:1px solid var(--rule);
+  display:flex;align-items:center;gap:16px;
+}
+.cmp-bar-title{font-size:14px;font-weight:700;}
+.cmp-bar-sub{font-size:12px;color:var(--mid);}
+.cmp-grid{display:grid;grid-template-columns:180px repeat(3,1fr);}
+.cmp-header-row{display:contents;}
+.cmp-label-col{
+  background:var(--off);border-right:1px solid var(--rule);
+  font-size:11px;font-weight:600;color:var(--mid);
+  text-transform:uppercase;letter-spacing:.8px;
+}
+.cmp-prod-col{
+  padding:20px 16px;border-right:1px solid var(--rule);
+  text-align:center;border-bottom:1px solid var(--rule);
+}
+.cmp-img-box{
+  height:120px;background:linear-gradient(135deg,#f5f5f7,#eaeaef);
+  border-radius:12px;margin-bottom:10px;
+  display:flex;align-items:center;justify-content:center;font-size:36px;
+}
+.cmp-pname{font-size:13px;font-weight:700;margin-bottom:4px;}
+.cmp-pprice{font-size:16px;font-weight:700;color:var(--dark);}
+.cmp-attr-row{display:contents;}
+.cmp-attr-label{
+  padding:13px 16px;background:var(--off);
+  border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  font-size:12px;font-weight:600;color:var(--dark);
+  display:flex;align-items:center;
+}
+.cmp-attr-val{
+  padding:13px 16px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);
+  font-size:12.5px;text-align:center;color:var(--ink);
+  display:flex;align-items:center;justify-content:center;
+}
+.cmp-best{background:rgba(45,106,79,.06);font-weight:700;color:var(--green);}
+
+/* ══════════════════════════════════════════
+   DESIGN TOKENS SECTION
+══════════════════════════════════════════ */
+.token-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.token-card{background:var(--white);border:1px solid var(--rule);border-radius:14px;padding:20px;}
+.tk-title{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--mid);margin-bottom:14px;}
+.color-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;}
+.color-swatch{
+  width:36px;height:36px;border-radius:8px;
+  display:flex;align-items:flex-end;justify-content:center;
+  padding-bottom:2px;font-size:8px;font-weight:600;
+  box-shadow:0 2px 6px rgba(0,0,0,.12);
+}
+.type-row{margin-bottom:10px;}
+.type-name{font-size:10px;color:var(--mid);margin-bottom:3px;}
+.spacing-row{display:flex;align-items:center;gap:8px;margin-bottom:8px;}
+.sp-box{background:var(--blue);border-radius:2px;height:8px;opacity:.7;}
+.sp-label{font-size:11px;color:var(--mid);}
+.comp-row{margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+</style>
+</head>
+<body>
+
+<!-- Top Nav -->
+<nav class="site-nav">
+  <a href="#" class="logo">CraftSphere</a>
+  <a href="#">Home</a><a href="#">Products</a><a href="#">Sellers</a><a href="#">Compare</a>
+</nav>
+<div class="page-tabs">
+  <div class="pt active" onclick="showPage(0)">1 · Home</div>
+  <div class="pt" onclick="showPage(1)">2 · Product Detail</div>
+  <div class="pt" onclick="showPage(2)">3 · Cart & Checkout</div>
+  <div class="pt" onclick="showPage(3)">4 · Seller Dashboard</div>
+  <div class="pt" onclick="showPage(4)">5 · Compare</div>
+  <div class="pt" onclick="showPage(5)">6 · Design System</div>
+</div>
+
+<!-- ══════════ PAGE 1: HOME ══════════ -->
+<div class="page-content active pad" id="pg0">
+  <div class="section-label">Wireframe — Home / Product Listing</div>
+  <div class="wf-page">
+    <!-- Navbar -->
+    <div class="nav-bar">
+      <div class="nav-logo">CraftSphere</div>
+      <span class="nav-link">Products</span>
+      <span class="nav-link">Sellers</span>
+      <span class="nav-link">Compare</span>
+      <div class="nav-search">🔍 Search handcrafts...</div>
+      <div class="nav-cart">🛒 Cart (2)</div>
+      <div class="nav-link">Account</div>
+    </div>
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-left">
+        <div class="hero-eyebrow">✦ Handmade in Sri Lanka</div>
+        <h1 class="hero-h1">Where craft<br>meets commerce.</h1>
+        <p class="hero-sub">Discover authentic handmade products directly from skilled Sri Lankan artisans. Every piece tells a story.</p>
+        <div class="btn-row">
+          <button class="btn-primary">Shop Now</button>
+          <button class="btn-secondary">Meet the Artisans →</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hero-card-title">✦ Featured This Week</div>
+          <div class="hc-grid">
+            <div class="hc-item"><div class="hci-img">🏺</div><div class="hci-name">Blue Clay Pot</div><div class="hci-price">Rs. 1,200</div></div>
+            <div class="hc-item"><div class="hci-img">🧶</div><div class="hci-name">Batik Scarf</div><div class="hci-price">Rs. 850</div></div>
+            <div class="hc-item"><div class="hci-img">💍</div><div class="hci-name">Silver Ring</div><div class="hci-price">Rs. 2,400</div></div>
+            <div class="hc-item"><div class="hci-img">🪵</div><div class="hci-name">Wood Carving</div><div class="hci-price">Rs. 3,600</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Category strip -->
+    <div class="cat-strip">
+      <span style="font-size:12px;font-weight:600;color:var(--dark);margin-right:6px;">Browse:</span>
+      <div class="cat-chip active">All</div>
+      <div class="cat-chip">🏺 Pottery</div>
+      <div class="cat-chip">🎨 Batik</div>
+      <div class="cat-chip">💎 Jewelry</div>
+      <div class="cat-chip">🪵 Wood Carving</div>
+      <div class="cat-chip">🧶 Textiles</div>
+      <div class="cat-chip">🖼️ Paintings</div>
+      <div class="cat-chip">🕯️ Home Decor</div>
+    </div>
+    <!-- Products -->
+    <div class="prod-section">
+      <div class="sec-header">
+        <div class="sec-title">All Handcrafts</div>
+        <span class="sec-link">Sort by: Newest ↕</span>
+      </div>
+      <div class="prod-grid">
+        <div class="prod-card"><div class="pc-img">🏺</div><div class="pc-body"><div class="pc-name">Traditional Blue Clay Pot</div><div class="pc-seller">by Kandy Crafts</div><div class="pc-footer"><div class="pc-price">Rs. 1,200</div><div class="pc-rating">★★★★★ 4.9</div></div></div></div>
+        <div class="prod-card"><div class="pc-img">🎨</div><div class="pc-body"><div class="pc-name">Hand Painted Batik Fabric</div><div class="pc-seller">by Galle Batik Co.</div><div class="pc-footer"><div class="pc-price">Rs. 2,800</div><div class="pc-rating">★★★★☆ 4.6</div></div></div></div>
+        <div class="prod-card"><div class="pc-img">💍</div><div class="pc-body"><div class="pc-name">Silver Filigree Earrings</div><div class="pc-seller">by Colombo Jewels</div><div class="pc-footer"><div class="pc-price">Rs. 4,500</div><div class="pc-rating">★★★★★ 5.0</div></div></div></div>
+        <div class="prod-card"><div class="pc-img">🪵</div><div class="pc-body"><div class="pc-name">Handcarved Elephant</div><div class="pc-seller">by Wood Masters</div><div class="pc-footer"><div class="pc-price">Rs. 3,600</div><div class="pc-rating">★★★★☆ 4.7</div></div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 2: PRODUCT DETAIL ══════════ -->
+<div class="page-content pad" id="pg1">
+  <div class="section-label">Wireframe — Product Detail Page</div>
+  <div class="wf-page">
+    <div class="nav-bar">
+      <div class="nav-logo">CraftSphere</div>
+      <span class="nav-link">Products</span><span class="nav-link">Sellers</span>
+      <div class="nav-search">🔍 Search handcrafts...</div>
+      <div class="nav-cart">🛒 Cart (2)</div>
+    </div>
+    <div class="breadcrumb">Home / Pottery / <span>Traditional Blue Clay Pot</span></div>
+    <div class="detail-layout">
+      <div class="detail-gallery">
+        <div class="main-img">🏺</div>
+        <div class="thumb-row">
+          <div class="thumb active">🏺</div>
+          <div class="thumb">📸</div>
+          <div class="thumb">🔍</div>
+          <div class="thumb">✨</div>
+        </div>
+      </div>
+      <div class="detail-info">
+        <div class="di-badge">✓ In Stock (5 available)</div>
+        <div class="di-title">Traditional Blue Clay Pot</div>
+        <div class="di-seller">by <span style="color:var(--blue);font-weight:600;">Kandy Crafts</span> · Kandy, Sri Lanka</div>
+        <div class="di-rating">
+          <span class="stars">★★★★★</span>
+          <span style="font-size:13px;font-weight:600;">4.9</span>
+          <span style="font-size:12px;color:var(--mid);">(23 reviews)</span>
+        </div>
+        <div>
+          <div class="di-price">Rs. 1,200</div>
+          <div class="di-price-sub">Cash on Delivery · Free returns within 7 days</div>
+        </div>
+        <div class="di-row">
+          <button class="btn-add">Add to Cart</button>
+          <button class="btn-compare">+ Compare</button>
+        </div>
+        <div class="di-spec">
+          <div class="ds-row"><span class="ds-key">Material</span><span class="ds-val">Natural Clay</span></div>
+          <div class="ds-row"><span class="ds-key">Handmade Time</span><span class="ds-val">3–5 days</span></div>
+          <div class="ds-row"><span class="ds-key">Category</span><span class="ds-val">Pottery</span></div>
+          <div class="ds-row"><span class="ds-key">Payment</span><span class="ds-val">COD Only</span></div>
+        </div>
+        <div style="background:var(--off);border-radius:12px;padding:14px;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:10px;">Recent Reviews</div>
+          <div style="font-size:12px;color:var(--mid);border-bottom:1px solid var(--rule);padding-bottom:8px;margin-bottom:8px;"><span style="color:var(--gold);">★★★★★</span> <b style="color:var(--dark);">Amali P.</b> — Beautiful craftsmanship, arrived well packed.</div>
+          <div style="font-size:12px;color:var(--mid);"><span style="color:var(--gold);">★★★★☆</span> <b style="color:var(--dark);">Nimal S.</b> — Great quality for the price. Very authentic.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 3: CART ══════════ -->
+<div class="page-content pad" id="pg2">
+  <div class="section-label">Wireframe — Shopping Cart & Checkout</div>
+  <div class="wf-page">
+    <div class="nav-bar">
+      <div class="nav-logo">CraftSphere</div>
+      <span style="flex:1"></span>
+      <div class="nav-cart">🛒 Cart (3)</div>
+    </div>
+    <div class="checkout-layout">
+      <div class="cart-side">
+        <div class="cs-title">Your Cart</div>
+        <div class="cs-count">3 items from 2 sellers</div>
+        <div class="cart-item-row">
+          <div class="ci-thumb">🏺</div>
+          <div class="ci-info">
+            <div class="ci-name">Traditional Blue Clay Pot</div>
+            <div class="ci-seller">Kandy Crafts</div>
+            <div class="qty-ctrl"><button class="qty-btn">−</button><div class="qty-val">1</div><button class="qty-btn">+</button></div>
+          </div>
+          <div class="ci-price">Rs. 1,200</div>
+          <div class="ci-del">✕</div>
+        </div>
+        <div class="cart-item-row">
+          <div class="ci-thumb">🎨</div>
+          <div class="ci-info">
+            <div class="ci-name">Hand Painted Batik Fabric</div>
+            <div class="ci-seller">Galle Batik Co.</div>
+            <div class="qty-ctrl"><button class="qty-btn">−</button><div class="qty-val">2</div><button class="qty-btn">+</button></div>
+          </div>
+          <div class="ci-price">Rs. 5,600</div>
+          <div class="ci-del">✕</div>
+        </div>
+        <div class="cart-item-row">
+          <div class="ci-thumb">💍</div>
+          <div class="ci-info">
+            <div class="ci-name">Silver Filigree Earrings</div>
+            <div class="ci-seller">Colombo Jewels</div>
+            <div class="qty-ctrl"><button class="qty-btn">−</button><div class="qty-val">1</div><button class="qty-btn">+</button></div>
+          </div>
+          <div class="ci-price">Rs. 4,500</div>
+          <div class="ci-del">✕</div>
+        </div>
+      </div>
+      <div class="summary-side">
+        <div class="sum-title">Order Summary</div>
+        <div class="sum-row"><span>Subtotal (4 items)</span><span class="val">Rs. 11,300</span></div>
+        <div class="sum-row"><span>Delivery</span><span class="val" style="color:var(--green);">Free</span></div>
+        <div class="sum-row total"><span>Total</span><span class="val">Rs. 11,300</span></div>
+        <div class="checkout-form">
+          <div class="cf-title">Delivery Details</div>
+          <input class="cf-input" placeholder="Full Name" readonly/>
+          <input class="cf-input" placeholder="Phone Number" readonly/>
+          <input class="cf-input" placeholder="Delivery Address" readonly/>
+          <input class="cf-input" placeholder="City" readonly/>
+        </div>
+        <div class="cod-badge">💵 Cash on Delivery — Pay when you receive</div>
+        <button class="btn-order">Place Order →</button>
+        <div style="font-size:11px;color:var(--mid);text-align:center;">Secure checkout · Orders typically delivered in 3–5 days</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 4: SELLER DASHBOARD ══════════ -->
+<div class="page-content pad" id="pg3">
+  <div class="section-label">Wireframe — Seller Dashboard</div>
+  <div class="wf-page">
+    <div class="dash-layout">
+      <div class="sidebar">
+        <div class="sb-logo">CraftSphere</div>
+        <div class="sb-section">Main</div>
+        <div class="sb-item"><span class="sb-icon">📊</span> Dashboard</div>
+        <div class="sb-item active"><span class="sb-icon">🪆</span> My Products</div>
+        <div class="sb-item"><span class="sb-icon">📋</span> Orders</div>
+        <div class="sb-item"><span class="sb-icon">⭐</span> Reviews</div>
+        <div class="sb-section">Account</div>
+        <div class="sb-item"><span class="sb-icon">👤</span> Profile</div>
+        <div class="sb-item"><span class="sb-icon">⚙️</span> Settings</div>
+        <div class="sb-item" style="margin-top:auto;"><span class="sb-icon">↩</span> Logout</div>
+      </div>
+      <div class="dash-main">
+        <div class="dash-head">
+          <div class="dash-title">My Products</div>
+          <button class="btn-sm">+ Add Product</button>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card"><div class="sc-label">Total Products</div><div class="sc-val">12</div><div class="sc-change">↑ 2 this month</div></div>
+          <div class="stat-card"><div class="sc-label">Active Listings</div><div class="sc-val">9</div><div class="sc-change">↑ 1 this week</div></div>
+          <div class="stat-card"><div class="sc-label">Orders Received</div><div class="sc-val">47</div><div class="sc-change">↑ 8 this month</div></div>
+          <div class="stat-card"><div class="sc-label">Total Revenue</div><div class="sc-val">52.4k</div><div class="sc-change">↑ 12% growth</div></div>
+        </div>
+        <div class="table-wrap">
+          <div class="table-head">
+            <span>Product Name</span><span>Price</span><span>Stock</span><span>Status</span><span>Actions</span>
+          </div>
+          <div class="table-row">
+            <span>🏺 Traditional Blue Clay Pot</span>
+            <span>Rs. 1,200</span><span>5</span>
+            <span><span class="status-badge sb-active">Active</span></span>
+            <div class="act-btns"><button class="act-btn">Edit</button><button class="act-btn" style="color:var(--red);">Delete</button></div>
+          </div>
+          <div class="table-row">
+            <span>🎨 Batik Wall Painting</span>
+            <span>Rs. 3,800</span><span>2</span>
+            <span><span class="status-badge sb-active">Active</span></span>
+            <div class="act-btns"><button class="act-btn">Edit</button><button class="act-btn" style="color:var(--red);">Delete</button></div>
+          </div>
+          <div class="table-row">
+            <span>🕯️ Handmade Coconut Candle</span>
+            <span>Rs. 480</span><span>0</span>
+            <span><span class="status-badge sb-inactive">Out of Stock</span></span>
+            <div class="act-btns"><button class="act-btn">Edit</button><button class="act-btn" style="color:var(--red);">Delete</button></div>
+          </div>
+          <div class="table-row">
+            <span>🪵 Carved Elephant Figurine</span>
+            <span>Rs. 3,600</span><span>8</span>
+            <span><span class="status-badge sb-pending">Pending Review</span></span>
+            <div class="act-btns"><button class="act-btn">Edit</button><button class="act-btn" style="color:var(--red);">Delete</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 5: COMPARE ══════════ -->
+<div class="page-content pad" id="pg4">
+  <div class="section-label">Wireframe — Product Comparison Page</div>
+  <div class="wf-page">
+    <div class="nav-bar">
+      <div class="nav-logo">CraftSphere</div>
+      <span class="nav-link">Products</span><span class="nav-link">Sellers</span>
+      <div style="flex:1"></div>
+      <div class="nav-cart">🛒 Cart (2)</div>
+    </div>
+    <div class="cmp-bar">
+      <div class="cmp-bar-title">Compare Products</div>
+      <div class="cmp-bar-sub">Comparing 3 items · <span style="color:var(--blue);cursor:pointer;">Clear all</span></div>
+    </div>
+    <div style="overflow:auto;">
+    <div class="cmp-grid" style="min-width:700px;">
+      <!-- Header row -->
+      <div class="cmp-attr-label" style="border-bottom:2px solid var(--rule);background:#fff;"></div>
+      <div class="cmp-prod-col"><div class="cmp-img-box">🏺</div><div class="cmp-pname">Blue Clay Pot</div><div class="cmp-pprice">Rs. 1,200</div><button style="margin-top:8px;width:100%;background:var(--dark);color:#fff;border:none;border-radius:8px;padding:9px;font-size:12px;font-weight:600;cursor:pointer;">Add to Cart</button></div>
+      <div class="cmp-prod-col"><div class="cmp-img-box">🏺</div><div class="cmp-pname">Terracotta Vase</div><div class="cmp-pprice">Rs. 950</div><button style="margin-top:8px;width:100%;background:var(--dark);color:#fff;border:none;border-radius:8px;padding:9px;font-size:12px;font-weight:600;cursor:pointer;">Add to Cart</button></div>
+      <div class="cmp-prod-col"><div class="cmp-img-box">🫙</div><div class="cmp-pname">Handpainted Jar</div><div class="cmp-pprice">Rs. 1,800</div><button style="margin-top:8px;width:100%;background:var(--dark);color:#fff;border:none;border-radius:8px;padding:9px;font-size:12px;font-weight:600;cursor:pointer;">Add to Cart</button></div>
+      <!-- Rows -->
+      <div class="cmp-attr-label">Seller</div>
+      <div class="cmp-attr-val">Kandy Crafts</div>
+      <div class="cmp-attr-val">Galle Pottery</div>
+      <div class="cmp-attr-val">Colombo Art</div>
+      <div class="cmp-attr-label">Rating</div>
+      <div class="cmp-attr-val cmp-best">★★★★★ 4.9</div>
+      <div class="cmp-attr-val">★★★★☆ 4.4</div>
+      <div class="cmp-attr-val">★★★★☆ 4.6</div>
+      <div class="cmp-attr-label">Material</div>
+      <div class="cmp-attr-val">Natural Clay</div>
+      <div class="cmp-attr-val">Terracotta</div>
+      <div class="cmp-attr-val cmp-best">Fired Clay</div>
+      <div class="cmp-attr-label">Handmade Time</div>
+      <div class="cmp-attr-val">3–5 days</div>
+      <div class="cmp-attr-val cmp-best">1–2 days</div>
+      <div class="cmp-attr-val">5–7 days</div>
+      <div class="cmp-attr-label">Stock</div>
+      <div class="cmp-attr-val cmp-best">5 units</div>
+      <div class="cmp-attr-val">2 units</div>
+      <div class="cmp-attr-val">8 units</div>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAGE 6: DESIGN SYSTEM ══════════ -->
+<div class="page-content pad" id="pg5">
+  <div class="section-label">Design System — Tokens, Typography & Components</div>
+  <div class="token-grid">
+    <!-- Colors -->
+    <div class="token-card">
+      <div class="tk-title">Color Palette</div>
+      <div class="color-row">
+        <div class="color-swatch" style="background:#1d1d1f;color:#666;font-size:7px;">Ink</div>
+        <div class="color-swatch" style="background:#f5f5f7;border:1px solid #e0e0e5;color:#666;font-size:7px;">Off</div>
+        <div class="color-swatch" style="background:#0071e3;color:#fff;font-size:7px;">Blue</div>
+        <div class="color-swatch" style="background:#c49a1e;color:#fff;font-size:7px;">Gold</div>
+        <div class="color-swatch" style="background:#2d6a4f;color:#fff;font-size:7px;">Green</div>
+        <div class="color-swatch" style="background:#c0392b;color:#fff;font-size:7px;">Red</div>
+        <div class="color-swatch" style="background:#7b52ab;color:#fff;font-size:7px;">Purple</div>
+        <div class="color-swatch" style="background:#86868b;color:#fff;font-size:7px;">Muted</div>
+      </div>
+      <div style="font-size:11px;color:var(--mid);margin-top:8px;">Primary: #1d1d1f · Accent: #0071e3 · Craft: #c49a1e</div>
+    </div>
+    <!-- Typography -->
+    <div class="token-card">
+      <div class="tk-title">Typography</div>
+      <div class="type-row"><div class="type-name">Display / Headings</div><div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;line-height:1.1;">Playfair Display</div></div>
+      <div class="type-row"><div class="type-name">Body / UI</div><div style="font-family:'SF Pro Display',sans-serif;font-size:15px;color:var(--ink);">SF Pro Display</div></div>
+      <div class="type-row"><div class="type-name">Code / Labels</div><div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--mid);">JetBrains Mono</div></div>
+    </div>
+    <!-- Spacing -->
+    <div class="token-card">
+      <div class="tk-title">Spacing Scale</div>
+      <div class="spacing-row"><div class="sp-box" style="width:4px;"></div><span class="sp-label">4px — xs</span></div>
+      <div class="spacing-row"><div class="sp-box" style="width:8px;"></div><span class="sp-label">8px — sm</span></div>
+      <div class="spacing-row"><div class="sp-box" style="width:12px;"></div><span class="sp-label">12px — base</span></div>
+      <div class="spacing-row"><div class="sp-box" style="width:16px;"></div><span class="sp-label">16px — md</span></div>
+      <div class="spacing-row"><div class="sp-box" style="width:24px;"></div><span class="sp-label">24px — lg</span></div>
+      <div class="spacing-row"><div class="sp-box" style="width:40px;"></div><span class="sp-label">40px — xl</span></div>
+    </div>
+    <!-- Buttons -->
+    <div class="token-card">
+      <div class="tk-title">Buttons</div>
+      <div class="comp-row"><button style="background:var(--dark);color:#fff;border:none;border-radius:24px;padding:10px 20px;font-size:13px;font-weight:600;">Primary</button></div>
+      <div class="comp-row"><button style="background:transparent;color:var(--dark);border:1.5px solid var(--dark);border-radius:24px;padding:10px 20px;font-size:13px;font-weight:600;">Secondary</button></div>
+      <div class="comp-row"><button style="background:var(--blue);color:#fff;border:none;border-radius:24px;padding:10px 20px;font-size:13px;font-weight:600;">Action</button></div>
+      <div class="comp-row"><button style="background:var(--off);color:var(--dark);border:1px solid var(--rule);border-radius:8px;padding:9px 16px;font-size:12px;font-weight:600;">Tertiary</button></div>
+    </div>
+    <!-- Badges -->
+    <div class="token-card">
+      <div class="tk-title">Status Badges</div>
+      <div class="comp-row"><span class="status-badge sb-active">Active</span></div>
+      <div class="comp-row"><span class="status-badge sb-pending">Pending</span></div>
+      <div class="comp-row"><span class="status-badge sb-inactive">Inactive</span></div>
+      <div class="comp-row"><span style="background:rgba(0,113,227,.1);color:#0071e3;border-radius:6px;padding:3px 9px;font-size:11px;font-weight:600;">New</span></div>
+      <div class="comp-row"><span style="background:rgba(196,154,30,.12);color:var(--gold);border-radius:6px;padding:3px 9px;font-size:11px;font-weight:600;">Featured</span></div>
+    </div>
+    <!-- Border Radius -->
+    <div class="token-card">
+      <div class="tk-title">Border Radius</div>
+      <div class="comp-row"><div style="width:40px;height:40px;background:var(--off);border-radius:4px;border:1px solid var(--rule);"></div><span class="sp-label">4px — xs (chips)</span></div>
+      <div class="comp-row"><div style="width:40px;height:40px;background:var(--off);border-radius:8px;border:1px solid var(--rule);"></div><span class="sp-label">8px — sm (inputs)</span></div>
+      <div class="comp-row"><div style="width:40px;height:40px;background:var(--off);border-radius:12px;border:1px solid var(--rule);"></div><span class="sp-label">12px — md (cards)</span></div>
+      <div class="comp-row"><div style="width:40px;height:40px;background:var(--off);border-radius:20px;border:1px solid var(--rule);"></div><span class="sp-label">20px — lg (images)</span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(i){
+  document.querySelectorAll('.page-content').forEach((p,j)=>p.classList.toggle('active',j===i));
+  document.querySelectorAll('.pt').forEach((t,j)=>t.classList.toggle('active',j===i));
+}
+</script>
+</body>
+</html>
