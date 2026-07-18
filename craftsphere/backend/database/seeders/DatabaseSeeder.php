@@ -2,18 +2,18 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use App\Models\SellerProfile;
 use App\Models\Category;
+use App\Models\GalleryImage;
 use App\Models\Product;
 use App\Models\ProductImage;
 use App\Models\Review;
+use App\Models\SellerProfile;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-
     public function run(): void
     {
         // 1. Create core users: admin, seller, buyer.
@@ -73,7 +73,7 @@ class DatabaseSeeder extends Seeder
             ['category_name' => 'Batik & Handloom', 'description' => 'Beautiful hand-dyed fabrics, clothing, table runners, and traditional clothing.'],
             ['category_name' => 'Traditional Masks', 'description' => 'Famous Sri Lankan cultural masks like Ves, Raksha, and Gurulu, hand-painted and carved.'],
             ['category_name' => 'Brassware', 'description' => 'Oil lamps, ornamental trays, wall plates, and miniature brass sculptures.'],
-            ['category_name' => 'Reed & Palmyrah Weaving', 'description' => 'Woven bags, mats, baskets, and utility boxes made from natural palmyrah and reed fibers.']
+            ['category_name' => 'Reed & Palmyrah Weaving', 'description' => 'Woven bags, mats, baskets, and utility boxes made from natural palmyrah and reed fibers.'],
         ];
 
         $categoryModels = [];
@@ -96,7 +96,7 @@ class DatabaseSeeder extends Seeder
                 'handmade_time' => '4 days',
                 'images' => [
                     'https://images.unsplash.com/photo-1590073844006-33379778ae09?auto=format&fit=crop&q=80&w=800',
-                ]
+                ],
             ],
             [
                 'category_index' => 0, // Clay Pottery
@@ -108,7 +108,7 @@ class DatabaseSeeder extends Seeder
                 'handmade_time' => '2 days',
                 'images' => [
                     'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=800',
-                ]
+                ],
             ],
             [
                 'category_index' => 1, // Wooden Carvings
@@ -120,7 +120,7 @@ class DatabaseSeeder extends Seeder
                 'handmade_time' => '7 days',
                 'images' => [
                     'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&q=80&w=800',
-                ]
+                ],
             ],
             [
                 'category_index' => 4, // Brassware
@@ -132,7 +132,7 @@ class DatabaseSeeder extends Seeder
                 'handmade_time' => '5 days',
                 'images' => [
                     'https://images.unsplash.com/photo-1606293926075-69a007f4e863?auto=format&fit=crop&q=80&w=800',
-                ]
+                ],
             ],
             [
                 'category_index' => 5, // Reed & Palmyrah Weaving
@@ -144,7 +144,7 @@ class DatabaseSeeder extends Seeder
                 'handmade_time' => '3 days',
                 'images' => [
                     'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&q=80&w=800',
-                ]
+                ],
             ],
             [
                 'category_index' => 2, // Batik & Handloom
@@ -156,7 +156,19 @@ class DatabaseSeeder extends Seeder
                 'handmade_time' => '10 days',
                 'images' => [
                     'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&q=80&w=800',
-                ]
+                ],
+            ],
+                        [
+                'category_index' => 7, // Crochet
+                'product_name' => 'Crochet Bag',
+                'description' => 'It can be customized to any color and size. It is made with 100% cotton yarn. It is a perfect gift for your loved ones.',
+                'price' => 6000.00,
+                'stock_qty' => 6,
+                'material' => '100% T shirt Yan',
+                'handmade_time' => '6 days',
+                'images' => [
+                    'D:\Project\CraftSphere\Images\Crochet_Bag.jpg',
+                ],
             ],
         ];
 
@@ -196,17 +208,17 @@ class DatabaseSeeder extends Seeder
         }
         // 6. Seed Gallery Images
         $galleryImages = [
-            "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=600",
-            "https://images.unsplash.com/photo-1590073844006-33379778ae09?auto=format&fit=crop&q=80&w=600",
-            "https://images.unsplash.com/photo-1578301978018-3005759f48f7?auto=format&fit=crop&q=80&w=600",
-            "https://images.unsplash.com/photo-1595814436277-9dd1e18c6543?auto=format&fit=crop&q=80&w=600",
-            "https://images.unsplash.com/photo-1601614945413-5a0dc5c6ffdf?auto=format&fit=crop&q=80&w=600",
-            "https://images.unsplash.com/photo-1572983794613-2287f3b8384b?auto=format&fit=crop&q=80&w=600"
+            'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=600',
+            'https://images.unsplash.com/photo-1590073844006-33379778ae09?auto=format&fit=crop&q=80&w=600',
+            'https://images.unsplash.com/photo-1578301978018-3005759f48f7?auto=format&fit=crop&q=80&w=600',
+            'https://images.unsplash.com/photo-1595814436277-9dd1e18c6543?auto=format&fit=crop&q=80&w=600',
+            'https://images.unsplash.com/photo-1601614945413-5a0dc5c6ffdf?auto=format&fit=crop&q=80&w=600',
+            'https://images.unsplash.com/photo-1572983794613-2287f3b8384b?auto=format&fit=crop&q=80&w=600',
         ];
-        
+
         foreach ($galleryImages as $url) {
-            \App\Models\GalleryImage::firstOrCreate([
-                'image_url' => $url
+            GalleryImage::firstOrCreate([
+                'image_url' => $url,
             ]);
         }
     }

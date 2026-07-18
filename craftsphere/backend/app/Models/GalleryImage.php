@@ -11,6 +11,6 @@ class GalleryImage extends Model
 
     protected $fillable = [
         'image_url',
-        'is_active'
+        'is_active',
     ];
 }

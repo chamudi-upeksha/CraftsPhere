@@ -1,5 +1,5 @@
-import React from 'react';
-import { Star } from 'lucide-react';
+import React from "react";
+import { Star } from "lucide-react";
 
 const StarRating = ({ rating, size = 16 }) => {
   const roundedRating = Math.round(rating || 0);
@@ -12,8 +12,8 @@ const StarRating = ({ rating, size = 16 }) => {
           size={size}
           className={`${
             star <= roundedRating
-              ? 'fill-accent text-accent'
-              : 'text-surface fill-transparent'
+              ? "fill-accent text-accent"
+              : "text-surface fill-transparent"
           }`}
         />
       ))}

@@ -1,6 +1,6 @@
-import React from 'react';
-import { Navigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import React from "react";
+import { Navigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
 
 /**
  * ProtectedRoute ensures only logged in users with allowed roles can enter.
@@ -24,9 +24,9 @@ const ProtectedRoute = ({ children, allowedRoles }) => {
 
   if (allowedRoles && !allowedRoles.includes(user.role)) {
     // Redirect authenticated user to a page that matches their role.
-    if (user.role === 'seller') {
+    if (user.role === "seller") {
       return <Navigate to="/seller/dashboard" replace />;
-    } else if (user.role === 'admin') {
+    } else if (user.role === "admin") {
       return <Navigate to="/admin/dashboard" replace />;
     } else {
       return <Navigate to="/" replace />;

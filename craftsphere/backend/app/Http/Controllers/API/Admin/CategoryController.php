@@ -15,7 +15,7 @@ class CategoryController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Categories retrieved successfully',
-            'data' => $categories
+            'data' => $categories,
         ]);
     }
 
@@ -34,7 +34,7 @@ class CategoryController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Category created successfully',
-            'data' => $category
+            'data' => $category,
         ], 201);
     }
 
@@ -42,16 +42,16 @@ class CategoryController extends Controller
     {
         $category = Category::find($id);
 
-        if (!$category) {
+        if (! $category) {
             return response()->json([
                 'success' => false,
                 'message' => 'Category not found',
-                'data' => null
+                'data' => null,
             ], 404);
         }
 
         $request->validate([
-            'category_name' => 'required|string|max:255|unique:categories,category_name,' . $id,
+            'category_name' => 'required|string|max:255|unique:categories,category_name,'.$id,
             'description' => 'nullable|string',
         ]);
 
@@ -62,7 +62,7 @@ class CategoryController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Category updated successfully',
-            'data' => $category
+            'data' => $category,
         ]);
     }
 
@@ -70,11 +70,11 @@ class CategoryController extends Controller
     {
         $category = Category::find($id);
 
-        if (!$category) {
+        if (! $category) {
             return response()->json([
                 'success' => false,
                 'message' => 'Category not found',
-                'data' => null
+                'data' => null,
             ], 404);
         }
 
@@ -83,7 +83,7 @@ class CategoryController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Category deleted successfully',
-            'data' => null
+            'data' => null,
         ]);
     }
 }

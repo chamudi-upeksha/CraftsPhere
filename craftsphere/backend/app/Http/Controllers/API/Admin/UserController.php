@@ -17,7 +17,7 @@ class UserController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Users retrieved successfully',
-            'data' => $users
+            'data' => $users,
         ]);
     }
 
@@ -29,11 +29,11 @@ class UserController extends Controller
 
         $user = User::find($id);
 
-        if (!$user) {
+        if (! $user) {
             return response()->json([
                 'success' => false,
                 'message' => 'User not found',
-                'data' => null
+                'data' => null,
             ], 404);
         }
 
@@ -42,7 +42,7 @@ class UserController extends Controller
             return response()->json([
                 'success' => false,
                 'message' => 'You cannot change your own status',
-                'data' => null
+                'data' => null,
             ], 400);
         }
 
@@ -52,7 +52,7 @@ class UserController extends Controller
         return response()->json([
             'success' => true,
             'message' => "User status updated to {$request->status} successfully",
-            'data' => $user
+            'data' => $user,
         ]);
     }
 }

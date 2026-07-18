@@ -13,22 +13,22 @@ class OrderController extends Controller
         $sellerId = $request->user()->id;
 
         // Retrieve orders that contain items belonging to this seller's products
-        $orders = Order::whereHas('items.product', function($q) use ($sellerId) {
+        $orders = Order::whereHas('items.product', function ($q) use ($sellerId) {
             $q->where('seller_id', $sellerId);
         })
-        ->with(['buyer', 'items' => function($q) use ($sellerId) {
-            // Only load the order items that belong to this seller's products
-            $q->whereHas('product', function($subQuery) use ($sellerId) {
-                $subQuery->where('seller_id', $sellerId);
-            })->with('product.images');
-        }])
-        ->orderBy('created_at', 'desc')
-        ->get();
+            ->with(['buyer', 'items' => function ($q) use ($sellerId) {
+                // Only load the order items that belong to this seller's products
+                $q->whereHas('product', function ($subQuery) use ($sellerId) {
+                    $subQuery->where('seller_id', $sellerId);
+                })->with('product.images');
+            }])
+            ->orderBy('created_at', 'desc')
+            ->get();
 
         return response()->json([
             'success' => true,
             'message' => 'Seller orders retrieved successfully',
-            'data' => $orders
+            'data' => $orders,
         ]);
     }
 
@@ -41,15 +41,15 @@ class OrderController extends Controller
         $sellerId = $request->user()->id;
 
         // Verify that the order has at least one item belonging to this seller
-        $order = Order::whereHas('items.product', function($q) use ($sellerId) {
+        $order = Order::whereHas('items.product', function ($q) use ($sellerId) {
             $q->where('seller_id', $sellerId);
         })->find($id);
 
-        if (!$order) {
+        if (! $order) {
             return response()->json([
                 'success' => false,
                 'message' => 'Order not found or unauthorized',
-                'data' => null
+                'data' => null,
             ], 404);
         }
 
@@ -59,7 +59,7 @@ class OrderController extends Controller
         return response()->json([
             'success' => true,
             'message' => "Order status updated to {$request->status} successfully",
-            'data' => $order
+            'data' => $order,
         ]);
     }
 }

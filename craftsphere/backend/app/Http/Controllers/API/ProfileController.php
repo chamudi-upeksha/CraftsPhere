@@ -17,14 +17,14 @@ class ProfileController extends Controller
             'full_name' => 'required|string|max:255',
             'phone' => 'nullable|string|max:20',
             'address' => 'nullable|string',
-            'profile_picture' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
+            'profile_picture' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ]);
 
         if ($validator->fails()) {
             return response()->json([
                 'success' => false,
                 'message' => 'Validation errors',
-                'data' => $validator->errors()
+                'data' => $validator->errors(),
             ], 422);
         }
 
@@ -50,10 +50,12 @@ class ProfileController extends Controller
 
         $user->save();
 
+        $user->profile_picture = $user->profile_picture ? asset('storage/'.$user->profile_picture) : null;
+
         return response()->json([
             'success' => true,
             'message' => 'Profile updated successfully',
-            'data' => $user
+            'data' => $user,
         ]);
     }
 }

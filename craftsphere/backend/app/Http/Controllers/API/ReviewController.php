@@ -3,10 +3,9 @@
 namespace App\Http\Controllers\API;
 
 use App\Http\Controllers\Controller;
-use App\Models\Review;
-use App\Models\Product;
 use App\Http\Requests\ReviewRequest;
-use Illuminate\Http\Request;
+use App\Models\Product;
+use App\Models\Review;
 
 class ReviewController extends Controller
 {
@@ -20,7 +19,7 @@ class ReviewController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Reviews retrieved successfully',
-            'data' => $reviews
+            'data' => $reviews,
         ]);
     }
 
@@ -31,21 +30,21 @@ class ReviewController extends Controller
 
         // Optional check: Did the user buy the product?
         // We can skip or keep it simple. Let's allow any buyer to write a review for now, as standard.
-        
+
         $review = Review::create([
             'product_id' => $validated['product_id'],
             'buyer_id' => $user->id,
             'rating' => $validated['rating'],
             'comment' => $validated['comment'],
-            'review_date' => now()
+            'review_date' => now(),
         ]);
 
         // Re-calculate seller rating based on all reviews of seller's products
         $product = Product::find($validated['product_id']);
         $seller = $product->seller;
-        
+
         if ($seller) {
-            $avgRating = Review::whereHas('product', function($q) use ($seller) {
+            $avgRating = Review::whereHas('product', function ($q) use ($seller) {
                 $q->where('seller_id', $seller->id);
             })->avg('rating');
 
@@ -61,7 +60,7 @@ class ReviewController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Review submitted successfully',
-            'data' => $review
+            'data' => $review,
         ], 201);
     }
 
@@ -77,7 +76,7 @@ class ReviewController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Featured reviews retrieved successfully',
-            'data' => $reviews
+            'data' => $reviews,
         ]);
     }
 }

@@ -17,7 +17,7 @@ class ProductController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'All products retrieved successfully',
-            'data' => $products
+            'data' => $products,
         ]);
     }
 
@@ -29,11 +29,11 @@ class ProductController extends Controller
 
         $product = Product::find($id);
 
-        if (!$product) {
+        if (! $product) {
             return response()->json([
                 'success' => false,
                 'message' => 'Product not found',
-                'data' => null
+                'data' => null,
             ], 404);
         }
 
@@ -43,7 +43,7 @@ class ProductController extends Controller
         return response()->json([
             'success' => true,
             'message' => "Product status updated to {$request->status} successfully",
-            'data' => $product
+            'data' => $product,
         ]);
     }
 
@@ -51,11 +51,11 @@ class ProductController extends Controller
     {
         $product = Product::find($id);
 
-        if (!$product) {
+        if (! $product) {
             return response()->json([
                 'success' => false,
                 'message' => 'Product not found',
-                'data' => null
+                'data' => null,
             ], 404);
         }
 
@@ -64,7 +64,7 @@ class ProductController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Product deleted successfully by admin',
-            'data' => null
+            'data' => null,
         ]);
     }
 }

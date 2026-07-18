@@ -3,9 +3,9 @@
 namespace App\Http\Controllers\API\Seller;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\ProductRequest;
 use App\Models\Product;
 use App\Models\ProductImage;
-use App\Http\Requests\ProductRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -21,7 +21,7 @@ class ProductController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Seller products retrieved successfully',
-            'data' => $products
+            'data' => $products,
         ]);
     }
 
@@ -42,27 +42,39 @@ class ProductController extends Controller
             'status' => 'active',
         ]);
 
-        // Handle Image Upload or URL
-        $imageUrl = 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=800'; // Default placeholder
+        $imageUrls = [];
 
-        if ($request->hasFile('image')) {
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $uploadedImage) {
+                $path = $uploadedImage->store('products', 'public');
+                $imageUrls[] = asset('storage/'.$path);
+            }
+        } elseif ($request->hasFile('image')) {
             $path = $request->file('image')->store('products', 'public');
-            $imageUrl = asset('storage/' . $path);
-        } elseif (!empty($validated['image_url'])) {
-            $imageUrl = $validated['image_url'];
+            $imageUrls[] = asset('storage/'.$path);
+        } elseif (! empty($validated['image_urls'])) {
+            $imageUrls = array_values(array_filter($validated['image_urls']));
+        } elseif (! empty($validated['image_url'])) {
+            $imageUrls[] = $validated['image_url'];
         }
 
-        ProductImage::create([
-            'product_id' => $product->id,
-            'image_url' => $imageUrl
-        ]);
+        if (empty($imageUrls)) {
+            $imageUrls[] = 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=800';
+        }
+
+        foreach ($imageUrls as $imageUrl) {
+            ProductImage::create([
+                'product_id' => $product->id,
+                'image_url' => $imageUrl,
+            ]);
+        }
 
         $product->load(['category', 'images']);
 
         return response()->json([
             'success' => true,
             'message' => 'Product created successfully',
-            'data' => $product
+            'data' => $product,
         ], 201);
     }
 
@@ -70,11 +82,11 @@ class ProductController extends Controller
     {
         $product = Product::where('seller_id', $request->user()->id)->find($id);
 
-        if (!$product) {
+        if (! $product) {
             return response()->json([
                 'success' => false,
                 'message' => 'Product not found or unauthorized',
-                'data' => null
+                'data' => null,
             ], 404);
         }
 
@@ -91,21 +103,35 @@ class ProductController extends Controller
         ]);
 
         // Handle image updates
-        if ($request->hasFile('image')) {
+        if ($request->hasFile('images')) {
+            ProductImage::where('product_id', $product->id)->delete();
+            foreach ($request->file('images') as $uploadedImage) {
+                $path = $uploadedImage->store('products', 'public');
+                ProductImage::create([
+                    'product_id' => $product->id,
+                    'image_url' => asset('storage/'.$path),
+                ]);
+            }
+        } elseif ($request->hasFile('image')) {
+            ProductImage::where('product_id', $product->id)->delete();
             $path = $request->file('image')->store('products', 'public');
-            $imageUrl = asset('storage/' . $path);
-
-            // Delete old images and create a new one
-            ProductImage::where('product_id', $product->id)->delete();
             ProductImage::create([
                 'product_id' => $product->id,
-                'image_url' => $imageUrl
+                'image_url' => asset('storage/'.$path),
             ]);
-        } elseif (!empty($validated['image_url'])) {
+        } elseif (! empty($validated['image_urls'])) {
+            ProductImage::where('product_id', $product->id)->delete();
+            foreach (array_values(array_filter($validated['image_urls'])) as $imageUrl) {
+                ProductImage::create([
+                    'product_id' => $product->id,
+                    'image_url' => $imageUrl,
+                ]);
+            }
+        } elseif (! empty($validated['image_url'])) {
             ProductImage::where('product_id', $product->id)->delete();
             ProductImage::create([
                 'product_id' => $product->id,
-                'image_url' => $validated['image_url']
+                'image_url' => $validated['image_url'],
             ]);
         }
 
@@ -114,23 +140,23 @@ class ProductController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Product updated successfully',
-            'data' => $product
+            'data' => $product,
         ]);
     }
 
     public function updateStatus(Request $request, $id)
     {
         $request->validate([
-            'status' => 'required|in:active,inactive'
+            'status' => 'required|in:active,inactive',
         ]);
 
         $product = Product::where('seller_id', $request->user()->id)->find($id);
 
-        if (!$product) {
+        if (! $product) {
             return response()->json([
                 'success' => false,
                 'message' => 'Product not found or unauthorized',
-                'data' => null
+                'data' => null,
             ], 404);
         }
 
@@ -140,7 +166,7 @@ class ProductController extends Controller
         return response()->json([
             'success' => true,
             'message' => "Product status updated to {$request->status} successfully",
-            'data' => $product
+            'data' => $product,
         ]);
     }
 
@@ -148,11 +174,11 @@ class ProductController extends Controller
     {
         $product = Product::where('seller_id', $request->user()->id)->find($id);
 
-        if (!$product) {
+        if (! $product) {
             return response()->json([
                 'success' => false,
                 'message' => 'Product not found or unauthorized',
-                'data' => null
+                'data' => null,
             ], 404);
         }
 
@@ -161,7 +187,7 @@ class ProductController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Product deleted successfully',
-            'data' => null
+            'data' => null,
         ]);
     }
 }

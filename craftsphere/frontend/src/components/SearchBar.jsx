@@ -1,13 +1,18 @@
-import React from 'react';
-import { Search, X } from 'lucide-react';
+import React from "react";
+import { Search, X } from "lucide-react";
 
-const SearchBar = ({ value, onChange, onSubmit, placeholder = "Search handcrafted items..." }) => {
+const SearchBar = ({
+  value,
+  onChange,
+  onSubmit,
+  placeholder = "Search handcrafted items...",
+}) => {
   const handleClear = () => {
-    onChange('');
+    onChange("");
   };
 
   return (
-    <form 
+    <form
       onSubmit={(e) => {
         e.preventDefault();
         if (onSubmit) onSubmit();
@@ -17,7 +22,7 @@ const SearchBar = ({ value, onChange, onSubmit, placeholder = "Search handcrafte
       <div className="pl-4 text-secondary">
         <Search size={18} />
       </div>
-      
+
       <input
         type="text"
         value={value}
@@ -25,7 +30,7 @@ const SearchBar = ({ value, onChange, onSubmit, placeholder = "Search handcrafte
         placeholder={placeholder}
         className="w-full px-3 py-2.5 text-sm bg-transparent focus:outline-none text-text placeholder-secondary placeholder-opacity-70"
       />
-      
+
       {value && (
         <button
           type="button"

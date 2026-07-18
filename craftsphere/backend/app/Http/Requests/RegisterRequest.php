@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Contracts\Validation\Validator;
+use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Http\Exceptions\HttpResponseException;
 
 class RegisterRequest extends FormRequest
@@ -17,7 +17,7 @@ class RegisterRequest extends FormRequest
     {
         $role = $this->input('role');
 
-        if (!$this->has('role') || empty($role)) {
+        if (! $this->has('role') || empty($role)) {
             $role = 'buyer';
             $this->merge(['role' => 'buyer']);
         }
@@ -39,12 +39,13 @@ class RegisterRequest extends FormRequest
             'role' => 'nullable|in:buyer,seller',
             'phone' => 'nullable|string|max:20',
             'address' => 'nullable|string',
-            
+
             // Conditional seller profile rules
             'shop_name' => 'required_if:role,seller|string|max:255',
             'experience_years' => 'nullable|integer|min:0',
             'description' => 'nullable|string',
             'location' => 'nullable|string|max:255',
+            'profile_picture' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
         ];
     }
 
@@ -53,7 +54,7 @@ class RegisterRequest extends FormRequest
         throw new HttpResponseException(response()->json([
             'success' => false,
             'message' => 'Validation errors',
-            'data' => $validator->errors()
+            'data' => $validator->errors(),
         ], 422));
     }
 }

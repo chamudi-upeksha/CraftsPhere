@@ -14,22 +14,22 @@ class ProductController extends Controller
             ->with(['images', 'category', 'seller.sellerProfile']);
 
         // Search
-        if ($request->has('search') && !empty($request->search)) {
+        if ($request->has('search') && ! empty($request->search)) {
             $search = $request->search;
-            $query->where(function($q) use ($search) {
+            $query->where(function ($q) use ($search) {
                 $q->where('product_name', 'like', "%{$search}%")
-                  ->orWhere('description', 'like', "%{$search}%")
-                  ->orWhere('material', 'like', "%{$search}%");
+                    ->orWhere('description', 'like', "%{$search}%")
+                    ->orWhere('material', 'like', "%{$search}%");
             });
         }
 
         // Category Filter
-        if ($request->has('category_id') && !empty($request->category_id)) {
+        if ($request->has('category_id') && ! empty($request->category_id)) {
             $query->where('category_id', $request->category_id);
         }
 
         // Sorting
-        if ($request->has('sort') && !empty($request->sort)) {
+        if ($request->has('sort') && ! empty($request->sort)) {
             switch ($request->sort) {
                 case 'price_asc':
                     $query->orderBy('price', 'asc');
@@ -51,7 +51,7 @@ class ProductController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Products retrieved successfully',
-            'data' => $products
+            'data' => $products,
         ]);
     }
 
@@ -60,18 +60,18 @@ class ProductController extends Controller
         $product = Product::with(['images', 'category', 'seller.sellerProfile', 'reviews.buyer'])
             ->find($id);
 
-        if (!$product || $product->status !== 'active') {
+        if (! $product || $product->status !== 'active') {
             return response()->json([
                 'success' => false,
                 'message' => 'Product not found',
-                'data' => null
+                'data' => null,
             ], 404);
         }
 
         return response()->json([
             'success' => true,
             'message' => 'Product details retrieved successfully',
-            'data' => $product
+            'data' => $product,
         ]);
     }
 }
