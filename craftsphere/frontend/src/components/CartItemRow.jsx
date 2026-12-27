@@ -5,6 +5,7 @@
 
 import React from "react";
 import { Minus, Plus, Trash2 } from "lucide-react";
+import { resolveImageUrl, handleImageError } from "../utils/imageUrl";
 
 /**
  * CartItemRow Component
@@ -23,9 +24,7 @@ const CartItemRow = ({ item, onUpdateQty, onRemove }) => {
   const { product, quantity } = item;
 
   // Extract the first product image, or use a default placeholder if none exists
-  const image =
-    product.images?.[0]?.image_url ||
-    "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=800";
+  const image = resolveImageUrl(product.images?.[0]?.image_url);
 
   /**
    * Handle decreasing the quantity of the product.
@@ -57,6 +56,7 @@ const CartItemRow = ({ item, onUpdateQty, onRemove }) => {
         <img
           src={image}
           alt={product.product_name}
+          onError={handleImageError}
           className="h-16 w-16 rounded-xl object-cover border border-surface border-opacity-50"
         />
         <div>

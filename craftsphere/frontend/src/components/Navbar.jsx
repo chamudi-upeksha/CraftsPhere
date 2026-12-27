@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import { useCart } from "../context/CartContext";
+import { resolveImageUrl } from "../utils/imageUrl";
 import {
   ShoppingBag,
   User as UserIcon,
@@ -290,7 +291,7 @@ const Navbar = () => {
                     {/* Render uploaded profile picture or a fallback icon */}
                     {user.profile_picture ? (
                       <img
-                        src={`http://localhost:8000/storage/${user.profile_picture}`}
+                        src={resolveImageUrl(user.profile_picture, "")}
                         alt={user.full_name}
                         className="w-8 h-8 rounded-full object-cover border border-surface"
                       />

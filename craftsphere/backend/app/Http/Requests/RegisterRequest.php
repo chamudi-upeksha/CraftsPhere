@@ -45,15 +45,17 @@ class RegisterRequest extends FormRequest
             'experience_years' => 'nullable|integer|min:0',
             'description' => 'nullable|string',
             'location' => 'nullable|string|max:255',
-            'profile_picture' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:2048',
+            'profile_picture' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:10240',
         ];
     }
 
     protected function failedValidation(Validator $validator)
     {
+        $firstError = $validator->errors()->first() ?: 'Validation errors';
+
         throw new HttpResponseException(response()->json([
             'success' => false,
-            'message' => 'Validation errors',
+            'message' => $firstError,
             'data' => $validator->errors(),
         ], 422));
     }

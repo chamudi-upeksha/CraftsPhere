@@ -76,6 +76,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('/seller/stats', [SellerDashboardController::class, 'index']);
 
         Route::get('/seller/products', [SellerProductController::class, 'index']);
+        Route::get('/seller/products/{id}', [SellerProductController::class, 'show']);
         Route::post('/seller/products', [SellerProductController::class, 'store']);
         Route::put('/seller/products/{id}', [SellerProductController::class, 'update']);
         Route::delete('/seller/products/{id}', [SellerProductController::class, 'destroy']);

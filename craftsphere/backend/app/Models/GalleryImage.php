@@ -13,4 +13,9 @@ class GalleryImage extends Model
         'image_url',
         'is_active',
     ];
+
+    public function getImageUrlAttribute($value)
+    {
+        return ProductImage::normalizeImageUrl($value, 'gallery');
+    }
 }

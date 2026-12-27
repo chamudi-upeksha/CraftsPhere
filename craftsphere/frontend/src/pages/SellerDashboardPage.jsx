@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import api from "../services/api";
 import { useAuth } from "../context/AuthContext";
+import { resolveImageUrl, handleImageError } from "../utils/imageUrl";
 
 /**
  * SellerDashboardPage Component
@@ -197,8 +198,9 @@ const SellerDashboardPage = () => {
                     <td className="p-4">
                       <Link to={`/products/${product.id}`} className="flex items-center gap-3 hover:text-primary transition-colors">
                         <img
-                          src={product.images?.[0]?.image_url || "/placeholder.jpg"}
+                          src={resolveImageUrl(product.images?.[0]?.image_url)}
                           alt={product.product_name}
+                          onError={handleImageError}
                           className="w-12 h-12 rounded object-cover border border-surface"
                         />
                         <span className="font-medium text-text">

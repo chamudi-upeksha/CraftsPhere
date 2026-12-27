@@ -1,20 +1,31 @@
 import axios from "axios";
 
+export const BACKEND_ORIGIN = "http://localhost:8000";
+
 const api = axios.create({
-  baseURL: "http://localhost:8000/api",
+  baseURL: `${BACKEND_ORIGIN}/api`,
   headers: {
     "Content-Type": "application/json",
     Accept: "application/json",
   },
 });
 
-// Request Interceptor to inject bearer token
+// Request Interceptor to inject bearer token and handle multipart FormData properly
 api.interceptors.request.use(
   (config) => {
     const token = localStorage.getItem("craftsphere_token");
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+
+    // Let the browser automatically set Content-Type with multipart boundary for FormData payloads
+    if (typeof FormData !== "undefined" && config.data instanceof FormData) {
+      if (typeof config.headers.setContentType === "function") {
+        config.headers.setContentType(undefined);
+      }
+      delete config.headers["Content-Type"];
+    }
+
     return config;
   },
   (error) => {

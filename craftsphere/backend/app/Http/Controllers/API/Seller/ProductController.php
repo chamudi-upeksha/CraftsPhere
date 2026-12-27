@@ -6,7 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\ProductRequest;
 use App\Models\Product;
 use App\Models\ProductImage;
+use Illuminate\Http\Exceptions\HttpResponseException;
+use Illuminate\Http\File;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class ProductController extends Controller
@@ -25,49 +28,61 @@ class ProductController extends Controller
         ]);
     }
 
+    public function show(Request $request, $id)
+    {
+        $product = Product::where('seller_id', $request->user()->id)
+            ->with(['category', 'images'])
+            ->find($id);
+
+        if (! $product) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Product not found or unauthorized',
+                'data' => null,
+            ], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Seller product retrieved successfully',
+            'data' => $product,
+        ]);
+    }
+
     public function store(ProductRequest $request)
     {
         $validated = $request->validated();
         $user = $request->user();
 
-        $product = Product::create([
-            'seller_id' => $user->id,
-            'category_id' => $validated['category_id'],
-            'product_name' => $validated['product_name'],
-            'description' => $validated['description'],
-            'price' => $validated['price'],
-            'stock_qty' => $validated['stock_qty'],
-            'material' => $validated['material'] ?? null,
-            'handmade_time' => $validated['handmade_time'] ?? null,
-            'status' => 'active',
-        ]);
-
-        $imageUrls = [];
-
-        if ($request->hasFile('images')) {
-            foreach ($request->file('images') as $uploadedImage) {
-                $path = $uploadedImage->store('products', 'public');
-                $imageUrls[] = asset('storage/'.$path);
-            }
-        } elseif ($request->hasFile('image')) {
-            $path = $request->file('image')->store('products', 'public');
-            $imageUrls[] = asset('storage/'.$path);
-        } elseif (! empty($validated['image_urls'])) {
-            $imageUrls = array_values(array_filter($validated['image_urls']));
-        } elseif (! empty($validated['image_url'])) {
-            $imageUrls[] = $validated['image_url'];
-        }
+        // Resolve and validate all uploaded files and manual URLs/paths before writing DB records
+        $imageUrls = $this->collectImageUrls($request, $validated);
 
         if (empty($imageUrls)) {
             $imageUrls[] = 'https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=800';
         }
 
-        foreach ($imageUrls as $imageUrl) {
-            ProductImage::create([
-                'product_id' => $product->id,
-                'image_url' => $imageUrl,
+        $product = DB::transaction(function () use ($user, $validated, $imageUrls) {
+            $created = Product::create([
+                'seller_id' => $user->id,
+                'category_id' => $validated['category_id'],
+                'product_name' => $validated['product_name'],
+                'description' => $validated['description'],
+                'price' => $validated['price'],
+                'stock_qty' => $validated['stock_qty'],
+                'material' => $validated['material'] ?? null,
+                'handmade_time' => $validated['handmade_time'] ?? null,
+                'status' => 'active',
             ]);
-        }
+
+            foreach ($imageUrls as $imageUrl) {
+                ProductImage::create([
+                    'product_id' => $created->id,
+                    'image_url' => $imageUrl,
+                ]);
+            }
+
+            return $created;
+        });
 
         $product->load(['category', 'images']);
 
@@ -91,49 +106,29 @@ class ProductController extends Controller
         }
 
         $validated = $request->validated();
+        $imageUrls = $this->collectImageUrls($request, $validated);
 
-        $product->update([
-            'category_id' => $validated['category_id'],
-            'product_name' => $validated['product_name'],
-            'description' => $validated['description'],
-            'price' => $validated['price'],
-            'stock_qty' => $validated['stock_qty'],
-            'material' => $validated['material'] ?? null,
-            'handmade_time' => $validated['handmade_time'] ?? null,
-        ]);
+        DB::transaction(function () use ($product, $validated, $imageUrls) {
+            $product->update([
+                'category_id' => $validated['category_id'],
+                'product_name' => $validated['product_name'],
+                'description' => $validated['description'],
+                'price' => $validated['price'],
+                'stock_qty' => $validated['stock_qty'],
+                'material' => $validated['material'] ?? $product->material,
+                'handmade_time' => $validated['handmade_time'] ?? $product->handmade_time,
+            ]);
 
-        // Handle image updates
-        if ($request->hasFile('images')) {
-            ProductImage::where('product_id', $product->id)->delete();
-            foreach ($request->file('images') as $uploadedImage) {
-                $path = $uploadedImage->store('products', 'public');
-                ProductImage::create([
-                    'product_id' => $product->id,
-                    'image_url' => asset('storage/'.$path),
-                ]);
+            if (! empty($imageUrls)) {
+                ProductImage::where('product_id', $product->id)->delete();
+                foreach ($imageUrls as $imageUrl) {
+                    ProductImage::create([
+                        'product_id' => $product->id,
+                        'image_url' => $imageUrl,
+                    ]);
+                }
             }
-        } elseif ($request->hasFile('image')) {
-            ProductImage::where('product_id', $product->id)->delete();
-            $path = $request->file('image')->store('products', 'public');
-            ProductImage::create([
-                'product_id' => $product->id,
-                'image_url' => asset('storage/'.$path),
-            ]);
-        } elseif (! empty($validated['image_urls'])) {
-            ProductImage::where('product_id', $product->id)->delete();
-            foreach (array_values(array_filter($validated['image_urls'])) as $imageUrl) {
-                ProductImage::create([
-                    'product_id' => $product->id,
-                    'image_url' => $imageUrl,
-                ]);
-            }
-        } elseif (! empty($validated['image_url'])) {
-            ProductImage::where('product_id', $product->id)->delete();
-            ProductImage::create([
-                'product_id' => $product->id,
-                'image_url' => $validated['image_url'],
-            ]);
-        }
+        });
 
         $product->load(['category', 'images']);
 
@@ -142,6 +137,102 @@ class ProductController extends Controller
             'message' => 'Product updated successfully',
             'data' => $product,
         ]);
+    }
+
+    /**
+     * Collects image URLs from both uploaded files and manual URL/path inputs.
+     * Supports:
+     *  - Multipart file uploads (images[] or image)
+     *  - Public web URLs (https://... or http://...)
+     *  - Relative storage paths (products/foo.jpg, storage/products/foo.jpg)
+     *  - Local Windows file paths on the host machine (e.g. D:\Project\CraftSphere\Images\bag.jpg),
+     *    copying them into storage/app/public/products/ so browsers can display them.
+     */
+    private function collectImageUrls(Request $request, array $validated): array
+    {
+        $imageUrls = [];
+
+        // 1. Manual URLs / Paths (from image_urls[] or image_url)
+        $rawManualEntries = [];
+        if (! empty($validated['image_urls']) && is_array($validated['image_urls'])) {
+            $rawManualEntries = array_merge($rawManualEntries, $validated['image_urls']);
+        }
+        if (! empty($validated['image_url'])) {
+            $rawManualEntries[] = $validated['image_url'];
+        }
+
+        foreach ($rawManualEntries as $entry) {
+            if (! is_string($entry)) {
+                continue;
+            }
+            // Split newline- or comma-separated URLs/paths without breaking commas inside a single URL (e.g. Cloudinary transforms)
+            $parts = preg_split('/\r?\n|,\s+|,(?=(?:https?:\/\/|file:\/\/\/|[A-Za-z]:[\\\\\/]|\/|storage\/|products\/))/i', $entry) ?: [$entry];
+            foreach ($parts as $part) {
+                $cleaned = trim($part, " \t\n\r\0\x0B\"'");
+                if ($cleaned === '') {
+                    continue;
+                }
+                $imageUrls[] = $this->resolveManualImageEntry($cleaned);
+            }
+        }
+
+        // 2. Uploaded image files (images[] or image)
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $uploadedImage) {
+                $path = $uploadedImage->store('products', 'public');
+                $imageUrls[] = asset('storage/'.$path);
+            }
+        }
+
+        if ($request->hasFile('image')) {
+            $path = $request->file('image')->store('products', 'public');
+            $imageUrls[] = asset('storage/'.$path);
+        }
+
+        return array_values(array_unique(array_filter($imageUrls)));
+    }
+
+    private function resolveManualImageEntry(string $entry): string
+    {
+        // Standard web URL or data URI
+        if (preg_match('/^(https?:\/\/|data:image\/)/i', $entry)) {
+            return $entry;
+        }
+
+        // Check for file:/// URI or Windows local drive path (e.g. D:\Project\CraftSphere\Images\bag.jpg)
+        $localPath = null;
+        if (stripos($entry, 'file:///') === 0) {
+            $localPath = rawurldecode(substr($entry, 8));
+        } elseif (preg_match('/^[A-Za-z]:[\\\\\/]/', $entry)) {
+            $localPath = $entry;
+        }
+
+        if ($localPath !== null) {
+            if (! is_file($localPath)) {
+                throw new HttpResponseException(response()->json([
+                    'success' => false,
+                    'message' => "Local image file not found at '{$localPath}'. Please check the file path or use the Product Images file upload button.",
+                    'data' => ['image_urls' => ["File does not exist: {$localPath}"]],
+                ], 422));
+            }
+
+            $ext = strtolower(pathinfo($localPath, PATHINFO_EXTENSION));
+            $allowed = ['jpg', 'jpeg', 'png', 'gif', 'webp', 'svg'];
+            if (! in_array($ext, $allowed, true)) {
+                throw new HttpResponseException(response()->json([
+                    'success' => false,
+                    'message' => "Unsupported image file type '.{$ext}'. Allowed types: jpg, jpeg, png, gif, webp, svg.",
+                    'data' => ['image_urls' => ["Unsupported image format: .{$ext}"]],
+                ], 422));
+            }
+
+            $storedPath = Storage::disk('public')->putFile('products', new File($localPath));
+
+            return asset('storage/'.$storedPath);
+        }
+
+        // Relative storage paths (e.g. "products/abc.jpg", "storage/products/abc.jpg", "/storage/products/abc.jpg")
+        return ProductImage::normalizeImageUrl($entry, 'products') ?? $entry;
     }
 
     public function updateStatus(Request $request, $id)

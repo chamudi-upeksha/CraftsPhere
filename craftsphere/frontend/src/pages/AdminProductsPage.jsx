@@ -6,6 +6,7 @@ import React, { useEffect, useState } from "react";
 import api from "../services/api";
 import { Trash2, Link as LinkIcon } from "lucide-react";
 import { Link } from "react-router-dom";
+import { resolveImageUrl, handleImageError } from "../utils/imageUrl";
 
 /**
  * AdminProductsPage Component
@@ -101,8 +102,9 @@ const AdminProductsPage = () => {
                 >
                   <td className="p-4 flex items-center gap-3">
                     <img
-                      src={product.images?.[0]?.image_url || "/placeholder.jpg"}
+                      src={resolveImageUrl(product.images?.[0]?.image_url)}
                       alt={product.product_name}
+                      onError={handleImageError}
                       className="w-12 h-12 rounded object-cover border border-surface"
                     />
                     <div>
@@ -120,7 +122,7 @@ const AdminProductsPage = () => {
                       "Unknown"}
                   </td>
                   <td className="p-4 text-text/80">
-                    {product.category?.name || "N/A"}
+                    {product.category?.category_name || product.category?.name || "N/A"}
                   </td>
                   <td className="p-4 font-medium text-primary">
                     LKR {parseFloat(product.price).toLocaleString()}

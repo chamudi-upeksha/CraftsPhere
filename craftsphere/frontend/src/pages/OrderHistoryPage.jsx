@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Package, ChevronRight, Eye } from "lucide-react";
 import api from "../services/api";
 import OrderStatusBadge from "../components/OrderStatusBadge";
+import { resolveImageUrl, handleImageError } from "../utils/imageUrl";
 
 /**
  * OrderHistoryPage Component
@@ -133,8 +134,9 @@ const OrderHistoryPage = () => {
                   {order.items?.map((item) => (
                     <div key={item.id} className="flex gap-4 items-center">
                         <img
-                          src={item.product?.images?.[0]?.image_url || "/placeholder.jpg"}
+                          src={resolveImageUrl(item.product?.images?.[0]?.image_url)}
                           alt={item.product?.product_name}
+                          onError={handleImageError}
                           className="w-16 h-16 object-cover rounded border border-surface"
                         />
                       <div className="flex-1">

@@ -7,6 +7,7 @@ import CategoryFilterStrip from "../components/CategoryFilterStrip";
 import LoadingSpinner from "../components/LoadingSpinner";
 import ErrorMessage from "../components/ErrorMessage";
 import { SlidersHorizontal, Scale, X } from "lucide-react";
+import { resolveImageUrl, handleImageError } from "../utils/imageUrl";
 
 /**
  * ProductListingPage Component
@@ -260,8 +261,9 @@ const ProductListingPage = () => {
                 className="relative rounded-lg overflow-hidden border border-surface bg-[#FAF6F1] aspect-square"
               >
                 <img
-                  src={p.images?.[0]?.image_url}
+                  src={resolveImageUrl(p.images?.[0]?.image_url)}
                   alt={p.product_name}
+                  onError={handleImageError}
                   className="w-full h-full object-cover"
                 />
                 

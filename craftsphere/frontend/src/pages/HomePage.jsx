@@ -10,6 +10,7 @@ import Gallery from "../components/Gallery";
 import ReviewsSection from "../components/ReviewsSection";
 import ContactUs from "../components/ContactUs";
 import Footer from "../components/Footer";
+import { resolveImageUrl, handleImageError } from "../utils/imageUrl";
 import {
   Scale,
   ArrowRight,
@@ -309,8 +310,9 @@ const HomePage = () => {
                 className="relative rounded-lg overflow-hidden border border-surface bg-[#FAF6F1] aspect-square"
               >
                 <img
-                  src={p.images?.[0]?.image_url}
+                  src={resolveImageUrl(p.images?.[0]?.image_url)}
                   alt={p.product_name}
+                  onError={handleImageError}
                   className="w-full h-full object-cover"
                 />
                 <button

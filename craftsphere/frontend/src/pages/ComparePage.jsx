@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Trash2, ShoppingCart, Plus } from "lucide-react";
 import api from "../services/api";
 import { useCart } from "../context/CartContext";
+import { resolveImageUrl, handleImageError } from "../utils/imageUrl";
 
 /**
  * ComparePage Component
@@ -199,8 +200,9 @@ const ComparePage = () => {
                     
                     {/* Product Image */}
                     <img
-                      src={item.product?.images?.[0]?.image_url || "/placeholder.jpg"}
+                      src={resolveImageUrl(item.product?.images?.[0]?.image_url)}
                       alt={item.product?.product_name}
+                      onError={handleImageError}
                       className="w-32 h-32 object-cover mx-auto mb-3 rounded shadow-sm border border-surface"
                     />
                     

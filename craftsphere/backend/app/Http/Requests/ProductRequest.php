@@ -23,9 +23,9 @@ class ProductRequest extends FormRequest
             'stock_qty' => 'required|integer|min:0',
             'material' => 'nullable|string|max:255',
             'handmade_time' => 'nullable|string|max:255',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg,webp|max:10240',
             'images' => 'nullable|array',
-            'images.*' => 'image|mimes:jpeg,png,jpg,gif,svg,webp|max:2048',
+            'images.*' => 'image|mimes:jpeg,png,jpg,gif,svg,webp|max:10240',
             'image_url' => 'nullable|string',
             'image_urls' => 'nullable|array',
             'image_urls.*' => 'nullable|string',
@@ -34,9 +34,11 @@ class ProductRequest extends FormRequest
 
     protected function failedValidation(Validator $validator)
     {
+        $firstError = $validator->errors()->first() ?: 'Validation errors';
+
         throw new HttpResponseException(response()->json([
             'success' => false,
-            'message' => 'Validation errors',
+            'message' => $firstError,
             'data' => $validator->errors(),
         ], 422));
     }

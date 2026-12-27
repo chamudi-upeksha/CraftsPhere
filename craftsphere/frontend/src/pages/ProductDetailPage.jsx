@@ -7,6 +7,7 @@ import StarRating from "../components/StarRating";
 import ReviewCard from "../components/ReviewCard";
 import LoadingSpinner from "../components/LoadingSpinner";
 import ErrorMessage from "../components/ErrorMessage";
+import { resolveImageUrl, handleImageError } from "../utils/imageUrl";
 import {
   Scale,
   ShoppingBag,
@@ -70,10 +71,7 @@ const ProductDetailPage = () => {
           setProduct(prodData);
           
           // Default to the first image in the array, or a fallback placeholder if none exist
-          setSelectedImage(
-            prodData.images?.[0]?.image_url ||
-              "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=800",
-          );
+          setSelectedImage(resolveImageUrl(prodData.images?.[0]?.image_url));
           setReviews(prodData.reviews || []);
         }
       } catch (err) {
@@ -202,8 +200,9 @@ const ProductDetailPage = () => {
             {/* Main Featured Image */}
             <div className="rounded-2xl overflow-hidden border border-surface bg-[#FAF6F1] aspect-square shadow-sm">
               <img
-                src={selectedImage}
+                src={resolveImageUrl(selectedImage)}
                 alt={product.product_name}
+                onError={handleImageError}
                 className="w-full h-full object-cover transition duration-300"
               />
             </div>
@@ -211,23 +210,27 @@ const ProductDetailPage = () => {
             {/* Thumbnail Navigation (Only show if >1 image exists) */}
             {product.images && product.images.length > 1 && (
               <div className="flex space-x-2">
-                {product.images.map((img, idx) => (
-                  <button
-                    key={img.id || idx}
-                    onClick={() => setSelectedImage(img.image_url)}
-                    className={`h-16 w-16 rounded-xl overflow-hidden border-2 transition ${
-                      selectedImage === img.image_url
-                        ? "border-primary"
-                        : "border-surface border-opacity-60 hover:border-secondary"
-                    }`}
-                  >
-                    <img
-                      src={img.image_url}
-                      alt="thumbnail"
-                      className="h-full w-full object-cover"
-                    />
-                  </button>
-                ))}
+                {product.images.map((img, idx) => {
+                  const thumbUrl = resolveImageUrl(img.image_url);
+                  return (
+                    <button
+                      key={img.id || idx}
+                      onClick={() => setSelectedImage(thumbUrl)}
+                      className={`h-16 w-16 rounded-xl overflow-hidden border-2 transition ${
+                        selectedImage === thumbUrl
+                          ? "border-primary"
+                          : "border-surface border-opacity-60 hover:border-secondary"
+                      }`}
+                    >
+                      <img
+                        src={thumbUrl}
+                        alt="thumbnail"
+                        onError={handleImageError}
+                        className="h-full w-full object-cover"
+                      />
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>

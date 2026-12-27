@@ -10,6 +10,7 @@ import {
   CheckCircle,
 } from "lucide-react";
 import api from "../services/api";
+import { resolveImageUrl } from "../utils/imageUrl";
 
 const Profile = () => {
   const { user, setUser } = useAuth();
@@ -35,7 +36,7 @@ const Profile = () => {
         address: user.address || "",
       });
       if (user.profile_picture) {
-        setPreview(`http://localhost:8000/storage/${user.profile_picture}`);
+        setPreview(resolveImageUrl(user.profile_picture, ""));
       }
     }
   }, [user]);
@@ -68,11 +69,7 @@ const Profile = () => {
 
     try {
       // Use POST method since FormData handles files better with POST in Laravel
-      const response = await api.post("/user/profile", data, {
-        headers: {
-          "Content-Type": "multipart/form-data",
-        },
-      });
+      const response = await api.post("/user/profile", data);
 
       if (response.data.success) {
         setStatus({ loading: false, success: true, error: "" });

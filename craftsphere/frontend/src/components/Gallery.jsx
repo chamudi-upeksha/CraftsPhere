@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import api from "../services/api";
+import { resolveImageUrl, handleImageError } from "../utils/imageUrl";
 
 const Gallery = () => {
   const [images, setImages] = useState([]);
@@ -10,7 +11,9 @@ const Gallery = () => {
       try {
         const response = await api.get("/gallery");
         if (response.data.success) {
-          setImages(response.data.data.map((img) => img.image_url));
+          setImages(
+            response.data.data.map((img) => resolveImageUrl(img.image_url)),
+          );
         }
       } catch (err) {
         console.error("Failed to load gallery images", err);
@@ -47,6 +50,7 @@ const Gallery = () => {
                 <img
                   src={src}
                   alt={`Gallery visual ${idx + 1}`}
+                  onError={handleImageError}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-text bg-opacity-0 group-hover:bg-opacity-20 transition-all duration-300"></div>

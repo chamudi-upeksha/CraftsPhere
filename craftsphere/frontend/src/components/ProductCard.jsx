@@ -3,16 +3,14 @@ import { Link } from "react-router-dom";
 import StarRating from "./StarRating";
 import { Scale, ShoppingCart } from "lucide-react";
 import { useCart } from "../context/CartContext";
-
-const fallbackImage =
-  "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&q=80&w=800";
+import { resolveImageUrl, handleImageError } from "../utils/imageUrl";
 
 /**
  * Displays a compact product summary with image, pricing, rating, and actions.
  */
 const ProductCard = ({ product, onCompareToggle, isCompared }) => {
   const { addToCart } = useCart();
-  const image = product.images?.[0]?.image_url || fallbackImage;
+  const image = resolveImageUrl(product.images?.[0]?.image_url);
   const isOutOfStock = product.stock_qty <= 0;
 
   // Prevent navigation when the user adds the product to the cart.
@@ -33,6 +31,7 @@ const ProductCard = ({ product, onCompareToggle, isCompared }) => {
         <img
           src={image}
           alt={product.product_name}
+          onError={handleImageError}
           className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500"
         />
         {isOutOfStock && (

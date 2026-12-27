@@ -16,8 +16,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Create core users: admin, seller, buyer.
-        $admin = User::updateOrCreate(
+        // 1. Create core users: admin, seller, buyer (preserve existing records if already created).
+        $admin = User::firstOrCreate(
             ['email' => 'admin@craftsphere.com'],
             [
                 'full_name' => 'Admin CraftSphere',
@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $seller = User::updateOrCreate(
+        $seller = User::firstOrCreate(
             ['email' => 'seller@craftsphere.com'],
             [
                 'full_name' => 'Kusal Mendis (Artisan)',
@@ -41,7 +41,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $buyer = User::updateOrCreate(
+        $buyer = User::firstOrCreate(
             ['email' => 'buyer@craftsphere.com'],
             [
                 'full_name' => 'John Doe',
@@ -54,7 +54,7 @@ class DatabaseSeeder extends Seeder
         );
 
         // 2. Add seller profile details for the seller user.
-        SellerProfile::updateOrCreate(
+        SellerProfile::firstOrCreate(
             ['user_id' => $seller->id],
             [
                 'shop_name' => 'Southern Wood & Clay Crafts',
@@ -74,6 +74,7 @@ class DatabaseSeeder extends Seeder
             ['category_name' => 'Traditional Masks', 'description' => 'Famous Sri Lankan cultural masks like Ves, Raksha, and Gurulu, hand-painted and carved.'],
             ['category_name' => 'Brassware', 'description' => 'Oil lamps, ornamental trays, wall plates, and miniature brass sculptures.'],
             ['category_name' => 'Reed & Palmyrah Weaving', 'description' => 'Woven bags, mats, baskets, and utility boxes made from natural palmyrah and reed fibers.'],
+            ['category_name' => 'Crochet', 'description' => 'Handmade crochet bags, accessories, home decor, and wearable yarn crafts.'],
         ];
 
         $categoryModels = [];
@@ -158,8 +159,8 @@ class DatabaseSeeder extends Seeder
                     'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&q=80&w=800',
                 ],
             ],
-                        [
-                'category_index' => 7, // Crochet
+            [
+                'category_index' => 6, // Crochet
                 'product_name' => 'Crochet Bag',
                 'description' => 'It can be customized to any color and size. It is made with 100% cotton yarn. It is a perfect gift for your loved ones.',
                 'price' => 6000.00,
@@ -167,7 +168,7 @@ class DatabaseSeeder extends Seeder
                 'material' => '100% T shirt Yan',
                 'handmade_time' => '6 days',
                 'images' => [
-                    'D:\Project\CraftSphere\Images\Crochet_Bag.jpg',
+                    'products/crochet_bag.jpg',
                 ],
             ],
         ];
